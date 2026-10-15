@@ -1,0 +1,10 @@
+# Minimum versions; the exact versions that work on Markov get pinned once we know them.
+# PyTorch: on a GPU node install the CUDA build that matches the node (see README), on a
+# laptop the default pip build is fine (CPU, or MPS on Apple Silicon).
+torch>=2.2
+numpy>=1.26
+pillow>=10.0
+scikit-image>=0.22
+pandas>=2.1
+matplotlib>=3.8
+pytest>=8.0

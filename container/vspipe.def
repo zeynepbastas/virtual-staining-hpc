@@ -1,0 +1,25 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-runtime
+
+# Build once on Markov (takes a few minutes, needs internet on the build node):
+#     apptainer build container/vspipe.sif container/vspipe.def
+# then run anything with:
+#     apptainer exec --nv container/vspipe.sif python -m vspipe.run ...
+# --nv passes the GPU through; leave it out on CPU nodes. The repo directory is bound
+# automatically when you run from inside it, so the package and the data are visible.
+# (Singularity and Apptainer are the same tool here; use whichever command the cluster has.)
+
+%post
+    pip install --no-cache-dir \
+        "numpy>=1.26" "pillow>=10.0" "scikit-image>=0.22" "pandas>=2.1" "matplotlib>=3.8" "pytest>=8.0"
+
+%environment
+    export PYTHONUNBUFFERED=1
+    export MPLBACKEND=Agg
+
+%runscript
+    exec python -m vspipe.run "$@"
+
+%labels
+    Project virtual-staining-hpc
+    Course CSDS 438, CWRU, Fall 2026
