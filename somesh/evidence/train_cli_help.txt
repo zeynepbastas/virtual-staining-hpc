@@ -1,0 +1,40 @@
+usage: train.py [-h] [--data DATA] [--val-fields VAL_FIELDS] [--epochs EPOCHS]
+                [--crops-per-field CROPS_PER_FIELD] [--batch BATCH] [--lr LR]
+                [--tile TILE] [--overlap OVERLAP] [--base-width BASE_WIDTH]
+                [--depth DEPTH] [--device DEVICE] [--seed SEED] [--out OUT]
+                [--patience PATIENCE] [--cache-fields CACHE_FIELDS]
+                [--run-dir RUN_DIR] [--resume RESUME] [--dry-run]
+                [--allow-partial-dataset] [--dataset-commit DATASET_COMMIT]
+
+train the small U-Net on the training fields
+
+options:
+  -h, --help            show this help message and exit
+  --data DATA
+  --val-fields VAL_FIELDS
+                        how many training fields to hold out (at least 1)
+  --epochs EPOCHS
+  --crops-per-field CROPS_PER_FIELD
+  --batch BATCH
+  --lr LR
+  --tile TILE
+  --overlap OVERLAP
+  --base-width BASE_WIDTH
+  --depth DEPTH
+  --device DEVICE
+  --seed SEED
+  --out OUT             also write the best checkpoint here (refuses to
+                        overwrite an existing file)
+  --patience PATIENCE   stop after this many epochs without a better
+                        validation MSE
+  --cache-fields CACHE_FIELDS
+                        whole fields kept decoded in memory at once
+  --run-dir RUN_DIR     new directory for this run's records
+  --resume RESUME       run directory to continue (config and data must match)
+  --dry-run             validate data, split and arguments, check one crop,
+                        write nothing
+  --allow-partial-dataset
+                        skip the README id/well mapping and 375-file checks
+                        (synthetic test fixtures only)
+  --dataset-commit DATASET_COMMIT
+                        commit of the dataset copy, recorded in the manifest

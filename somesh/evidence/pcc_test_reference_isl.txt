@@ -1,0 +1,4 @@
+test0 {'pcc_green_sampled': 0.8527, 'pcc_blue_sampled': 0.9195}
+test1 {'pcc_green_sampled': 0.8291, 'pcc_blue_sampled': 0.9285}
+test2 {'pcc_green_sampled': 0.8405, 'pcc_blue_sampled': 0.9366}
+reference_isl test mean: green 0.8407 blue 0.9282

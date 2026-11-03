@@ -1,0 +1,2 @@
+member,experiment,field,device,workers,threads,batch_size,tile_size,overlap,n_tiles,weights,trial,t_read,t_tile,t_process,t_h2d,t_d2h,t_reassemble,t_write,t_total,tiles_per_s,git_commit,slurm_job_id,node,timestamp
+somesh,final_L2,train19,cpu,1,4,32,256,16,108,/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_L2/best_epoch100.pt,1,1.744852,0.059144,24.676080,0.000000,0.000000,0.020062,0.356068,26.860278,4.376708,4124da8,,someshs-MacBook-Air-5432.local,2026-11-02T22:52:01

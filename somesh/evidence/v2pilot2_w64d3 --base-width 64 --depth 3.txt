@@ -1,0 +1,10 @@
+usage: train.py [-h] [--data DATA] [--val-fields VAL_FIELDS] [--epochs EPOCHS]
+                [--crops-per-field CROPS_PER_FIELD] [--batch BATCH] [--lr LR]
+                [--tile TILE] [--overlap OVERLAP] [--base-width BASE_WIDTH]
+                [--depth DEPTH] [--device DEVICE] [--seed SEED] [--out OUT]
+                [--patience PATIENCE] [--cache-fields CACHE_FIELDS]
+                [--run-dir RUN_DIR] [--resume RESUME] [--dry-run]
+                [--allow-partial-dataset] [--dataset-commit DATASET_COMMIT]
+                [--lr-schedule {constant,cosine}] [--min-lr MIN_LR] [--rot90]
+                [--ema EMA]
+train.py: error: unrecognized arguments: --data ../vs_dataset --seed 438 --epochs 2 --crops-per-field 16 --batch 8 --cache-fields 19 --device mps --rot90 --ema 0.998 --dataset-commit 32374a45627bd417cdd7e363f4ccfcde0250d91a

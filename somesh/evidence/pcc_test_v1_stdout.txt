@@ -1,0 +1,10 @@
+test0    r03c04  pcc_green_sampled 0.731191  pcc_blue_sampled 0.869690  pcc_green_all 0.730826  pcc_blue_all 0.869863
+test1    r03c06  pcc_green_sampled 0.702993  pcc_blue_sampled 0.877726  pcc_green_all 0.703952  pcc_blue_all 0.877862
+test2    r03c07  pcc_green_sampled 0.713887  pcc_blue_sampled 0.882272  pcc_green_all 0.714018  pcc_blue_all 0.882230
+{
+ "pcc_green_sampled": 0.7160239147229132,
+ "pcc_blue_sampled": 0.8765624507822091,
+ "pcc_green_all": 0.7162653746490267,
+ "pcc_blue_all": 0.8766515802774014
+}
+written to /Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/evidence/pcc_test_v1

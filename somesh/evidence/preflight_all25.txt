@@ -1,0 +1,28 @@
+dataset: /Users/somesh/Desktop/financial softwares/csds438/vs_dataset
+test0    test  r03c04  1934x2574  files=15  fluor green mean 63.46  blue mean 63.60
+test1    test  r03c06  1870x2574  files=15  fluor green mean 63.34  blue mean 63.81
+test2    test  r03c07  1934x2638  files=15  fluor green mean 63.42  blue mean 63.46
+train0   train r02c05  1934x2638  files=15  fluor green mean 63.42  blue mean 63.35
+train1   train r02c06  1870x2574  files=15  fluor green mean 63.38  blue mean 63.40
+train2   train r02c09  1934x2574  files=15  fluor green mean 63.14  blue mean 63.84
+train3   train r03c08  1934x2638  files=15  fluor green mean 63.79  blue mean 64.15
+train4   train r03c09  1870x2638  files=15  fluor green mean 63.19  blue mean 63.85
+train5   train r04c04  1934x2574  files=15  fluor green mean 63.17  blue mean 63.42
+train6   train r04c05  1934x2574  files=15  fluor green mean 63.60  blue mean 63.52
+train7   train r04c06  1870x2638  files=15  fluor green mean 63.27  blue mean 62.98
+train8   train r04c07  1934x2638  files=15  fluor green mean 63.76  blue mean 63.99
+train9   train r04c08  1934x2638  files=15  fluor green mean 63.33  blue mean 63.36
+train10  train r05c04  1934x2574  files=15  fluor green mean 63.85  blue mean 64.32
+train11  train r05c07  1870x2638  files=15  fluor green mean 63.52  blue mean 64.12
+train12  train r05c09  1870x2638  files=15  fluor green mean 62.89  blue mean 63.86
+train13  train r06c04  1934x2638  files=15  fluor green mean 63.50  blue mean 63.40
+train14  train r06c05  1934x2638  files=15  fluor green mean 63.80  blue mean 64.43
+train15  train r06c06  1870x2638  files=15  fluor green mean 63.15  blue mean 63.14
+train16  train r06c07  1870x2638  files=15  fluor green mean 63.18  blue mean 63.52
+train17  train r06c09  1870x2574  files=15  fluor green mean 63.29  blue mean 64.51
+train18  train r07c04  1934x2638  files=15  fluor green mean 63.35  blue mean 63.74
+train19  train r07c05  1870x2638  files=15  fluor green mean 63.33  blue mean 63.33
+train20  train r07c06  1870x2574  files=15  fluor green mean 63.62  blue mean 64.16
+train21  train r07c07  1934x2638  files=15  fluor green mean 63.53  blue mean 63.83
+all 25 fields passed; manifest digest edba944901a0d35eea62e5caf5fba99691e3868a06aa1bfae8ae4ab8b437bd41
+manifest written to somesh/evidence/data_manifest_all25.json

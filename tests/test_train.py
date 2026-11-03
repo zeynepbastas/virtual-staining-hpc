@@ -16,6 +16,7 @@ def test_train_one_epoch_and_load_checkpoint(tmp_path):
     train_main([
         "--data", str(data), "--val-fields", "1", "--epochs", "1", "--crops-per-field", "4",
         "--batch", "4", "--tile", "32", "--overlap", "4", "--base-width", "8", "--out", str(out),
+        "--allow-partial-dataset",  # the synthetic fixture is not the 25-field dataset
     ])
     assert out.exists()
 

@@ -1,0 +1,24 @@
+{
+ "source": {
+  "mode": "test",
+  "predictions_dir": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval",
+  "frozen_eval_checkpoint_sha256": "507153e124122063e823fce57ffe9abe43f4ddf7b2ea11cc8dc55f5cb8394230"
+ },
+ "tile": 256,
+ "overlap": 16,
+ "seed": 438,
+ "sample_size_per_field": 1000000,
+ "reference": "Christiansen et al. 2018, Cell 173:792, Pearson r via scipy.stats.pearsonr on 1,000,000 random pixels",
+ "fields": [
+  "test0",
+  "test1",
+  "test2"
+ ],
+ "mean_over_fields": {
+  "pcc_green_sampled": 0.7160239147229132,
+  "pcc_blue_sampled": 0.8765624507822091,
+  "pcc_green_all": 0.7162653746490267,
+  "pcc_blue_all": 0.8766515802774014
+ },
+ "created": "2026-11-02T23:18:41"
+}

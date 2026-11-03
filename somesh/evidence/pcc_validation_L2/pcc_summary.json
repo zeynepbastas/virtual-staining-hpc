@@ -1,0 +1,24 @@
+{
+ "source": {
+  "mode": "validation",
+  "checkpoint": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_L2/best_epoch100.pt",
+  "checkpoint_sha256": "aa5a34cdc58a997189169af8f16a85cd564e8329df939875e893abf6ee8f27df"
+ },
+ "tile": 256,
+ "overlap": 16,
+ "seed": 438,
+ "sample_size_per_field": 1000000,
+ "reference": "Christiansen et al. 2018, Cell 173:792, Pearson r via scipy.stats.pearsonr on 1,000,000 random pixels",
+ "fields": [
+  "train19",
+  "train20",
+  "train21"
+ ],
+ "mean_over_fields": {
+  "pcc_green_sampled": 0.8860390776548289,
+  "pcc_blue_sampled": 0.9587312232153233,
+  "pcc_green_all": 0.8861230064298274,
+  "pcc_blue_all": 0.9587018633909642
+ },
+ "created": "2026-11-02T22:46:12"
+}

@@ -1,0 +1,19 @@
+{
+ "checkpoint": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_L2/best_epoch100.pt",
+ "sha256": "aa5a34cdc58a997189169af8f16a85cd564e8329df939875e893abf6ee8f27df",
+ "copies": [
+  "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_L2/best.pt"
+ ],
+ "config": {
+  "in_channels": 13,
+  "out_channels": 2,
+  "base_width": 64,
+  "depth": 3
+ },
+ "weights": "ema",
+ "seed": 438,
+ "epoch": 100,
+ "validation_mse_mean": 0.0023697394422503497,
+ "config_digest": "3a8861ab2589af22b091dcb48742f01a76f0123db7503811d2bca6cfc31dbe1b",
+ "data_manifest_digest": "dac66e35d17c0c40b6cee40cb33325fc3a7a1ffc1986a44f0d6436ec253dd4de"
+}

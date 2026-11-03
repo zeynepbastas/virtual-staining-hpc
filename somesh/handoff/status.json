@@ -1,0 +1,11 @@
+{
+ "state": "early_stopped",
+ "epoch": 27,
+ "best_epoch": 17,
+ "best_validation_mse_mean": 0.0044640233440618,
+ "best_checkpoint": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/best_epoch017.pt",
+ "best_sha256": "507153e124122063e823fce57ffe9abe43f4ddf7b2ea11cc8dc55f5cb8394230",
+ "best_copy": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/best.pt",
+ "preparation_seconds_this_invocation": 20.57283608301077,
+ "training_and_validation_seconds_this_invocation": 1145.611145208939
+}

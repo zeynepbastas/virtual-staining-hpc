@@ -1,0 +1,35 @@
+\documentclass[10pt]{article}
+\usepackage[margin=8mm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[active,tightpage]{preview}
+\setlength{\PreviewBorder}{6pt}
+\pagestyle{empty}
+\begin{document}
+\begin{preview}
+\begin{tabular}{l l r r r r r r r}
+\toprule
+ & & & & \multicolumn{2}{c}{Validation} & \multicolumn{2}{c}{Test} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Model & Loss & Parameters & MSE & $r$ green & $r$ blue & $r$ green & $r$ blue \\
+\midrule
+v1 run A & MSE & 118,818 & 0.006012 & 0.710 & 0.885 & -- & -- \\
+v1 run B (handoff)\textsuperscript{\dag} & MSE & 118,818 & 0.004464 & 0.790 & 0.911 & 0.716 & 0.877 \\
+\addlinespace
+S1 same size, MSE\textsuperscript{\dag} & MSE & 118,818 & 0.002986 & 0.858 & 0.946 & 0.810 & 0.920 \\
+S2 same size, L1 & L1 & 118,818 & 0.003122 & 0.852 & 0.946 & -- & -- \\
+L1 width 32, depth 3 & MSE & 1,929,922 & 0.002374 & 0.885 & 0.959 & -- & -- \\
+L2 width 64, depth 3\textsuperscript{\dag} & MSE & 7,705,986 & 0.002370 & 0.886 & 0.959 & 0.843 & 0.931 \\
+Google ISL (reference, not ours) & cross-entropy & -- & -- & -- & -- & 0.841 & 0.928 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\raggedright\small
+Pearson $r$ per field, averaged over the three fields, computed on 1,000,000 random pixel locations (seed 438), as in Christiansen et al.\ (2018).
+MSE is the mean over validation fields of the mean over channels.
+$^{\dag}$Chosen by validation MSE for the handoff or for a v2 track.
+Test values are blank (--) for runs that were not scored on the test fields.
+Google ISL predictions were not made by this project; the test values are its published median predictions.
+\end{preview}
+\end{document}

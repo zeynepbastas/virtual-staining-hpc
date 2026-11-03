@@ -1,0 +1,11 @@
+{
+ "out_dir": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval",
+ "work_dir_before_rename": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval.partial-20261102T061009487481Z",
+ "checkpoint_sha256": "507153e124122063e823fce57ffe9abe43f4ddf7b2ea11cc8dc55f5cb8394230",
+ "fields": [
+  "test0",
+  "test1",
+  "test2"
+ ],
+ "completed": "2026-11-02T06:10:41+00:00"
+}

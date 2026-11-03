@@ -1,0 +1,5 @@
+interior (16 px crop border excluded): max 0.0521 mean 9.56e-05
+  near stitched core boundaries: mean 1.53e-03 max 0.0521
+  away from boundaries:          mean 4.82e-05 max 0.0312
+  fraction > 1 gray level: 0.0038; > 5 gray levels: 0.00005
+crop border band only: max 0.3406

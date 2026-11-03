@@ -1,0 +1,17 @@
+{
+ "field": "train19",
+ "well": "r07c05",
+ "png": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/results/images/somesh/trained_check/train19.png",
+ "png_sha256": "a47159deeca7fe262cc1f03eaa9791095fa4283518b541a725787b4938d2017a",
+ "checkpoint_sha256": "507153e124122063e823fce57ffe9abe43f4ddf7b2ea11cc8dc55f5cb8394230",
+ "shape": [
+  2,
+  1870,
+  2638
+ ],
+ "max_abs_diff_png_vs_float": 0.0019608139991760254,
+ "allowed_quantization": 0.0019617843137254903,
+ "mse_float_vs_truth": 0.004450098144906573,
+ "mse_png_vs_truth": 0.004451368423925975,
+ "passed": true
+}

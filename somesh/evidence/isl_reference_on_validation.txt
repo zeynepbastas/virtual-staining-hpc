@@ -1,0 +1,4 @@
+train19 r07c05 {'mse': 0.00215, 'ssim': 0.90087, 'mse_green': 0.00326, 'mse_blue': 0.00104, 'ssim_green': 0.85225, 'ssim_blue': 0.94949}
+train20 r07c06 {'mse': 0.00211, 'ssim': 0.89732, 'mse_green': 0.00323, 'mse_blue': 0.00099, 'ssim_green': 0.84618, 'ssim_blue': 0.94846}
+train21 r07c07 {'mse': 0.00224, 'ssim': 0.89974, 'mse_green': 0.00332, 'mse_blue': 0.00117, 'ssim_green': 0.85202, 'ssim_blue': 0.94746}
+ISL on validation, mean: mse_green 0.00327 mse_blue 0.00107 ssim_green 0.85015 ssim_blue 0.94847

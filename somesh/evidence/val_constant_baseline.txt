@@ -1,0 +1,5 @@
+optimization-field channel means (green, blue): [0.24863 0.24993]
+train19 r07c05 {'mse': 0.01573, 'ssim': 0.6732, 'mse_green': 0.01578, 'mse_blue': 0.01568, 'ssim_green': 0.63601, 'ssim_blue': 0.71039}
+train20 r07c06 {'mse': 0.01604, 'ssim': 0.66744, 'mse_green': 0.01579, 'mse_blue': 0.01629, 'ssim_green': 0.64223, 'ssim_blue': 0.69266}
+train21 r07c07 {'mse': 0.01594, 'ssim': 0.69271, 'mse_green': 0.01577, 'mse_blue': 0.01611, 'ssim_green': 0.66715, 'ssim_blue': 0.71826}
+mean over val fields: mse_green 0.01578 mse_blue 0.01603 mse 0.01590

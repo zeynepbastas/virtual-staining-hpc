@@ -1,0 +1,23 @@
+{
+ "field": "train19",
+ "well": "r07c05",
+ "crop_yx_size": [
+  423,
+  807,
+  1024
+ ],
+ "tile": 256,
+ "overlap": 16,
+ "checkpoint": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_L2/best_epoch100.pt",
+ "checkpoint_sha256": "aa5a34cdc58a997189169af8f16a85cd564e8329df939875e893abf6ee8f27df",
+ "device": "cpu",
+ "max_abs_diff": 0.2190113067626953,
+ "mean_abs_diff": 0.001705037895590067,
+ "mean_abs_diff_near_core_boundaries": 0.005630774889141321,
+ "mean_abs_diff_away_from_boundaries": 0.0015794222708791494,
+ "per_channel_mean_abs_diff_green_blue": [
+  0.0020603910088539124,
+  0.0013496847823262215
+ ],
+ "fraction_pixels_diff_over_1_gray_level": 0.10125017166137695
+}

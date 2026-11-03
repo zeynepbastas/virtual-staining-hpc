@@ -1,0 +1,11 @@
+checkpoint /Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_S1/best_epoch300.pt sha256 f9f65b0be2c4712a045e892c8d5bd797172534fa143a122f5d5affb90e4f4095; baseline channel means (green, blue) = [0.24863, 0.24993]
+checkpoint:f9f65b0be2c4      test0  r03c04  mse g 0.00515 b 0.00268  ssim g 0.7478 b 0.9062
+train_mean_baseline          test0  r03c04  mse g 0.01585 b 0.01588  ssim g 0.5861 b 0.6359
+reference_isl                test0  r03c04  mse g 0.00470 b 0.00258  ssim g 0.7861 b 0.9207
+checkpoint:f9f65b0be2c4      test1  r03c06  mse g 0.00578 b 0.00250  ssim g 0.7359 b 0.9110
+train_mean_baseline          test1  r03c06  mse g 0.01563 b 0.01600  ssim g 0.5704 b 0.6364
+reference_isl                test1  r03c06  mse g 0.00531 b 0.00228  ssim g 0.7735 b 0.9262
+checkpoint:f9f65b0be2c4      test2  r03c07  mse g 0.00556 b 0.00233  ssim g 0.7358 b 0.9121
+train_mean_baseline          test2  r03c07  mse g 0.01583 b 0.01580  ssim g 0.5771 b 0.6405
+reference_isl                test2  r03c07  mse g 0.00503 b 0.00200  ssim g 0.7732 b 0.9289
+frozen evaluation written to /Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_S1/frozen_eval

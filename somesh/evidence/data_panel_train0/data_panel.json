@@ -1,0 +1,15 @@
+{
+ "field": "train0",
+ "well": "r02c05",
+ "shape_input": [
+  13,
+  1934,
+  2638
+ ],
+ "shape_target": [
+  2,
+  1934,
+  2638
+ ],
+ "panel": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/evidence/data_panel_train0/train0_data_panel.png"
+}

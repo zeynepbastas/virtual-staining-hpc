@@ -1,0 +1,11 @@
+{
+ "state": "completed",
+ "epoch": 300,
+ "best_epoch": 300,
+ "best_validation_mse_mean": 0.0029864742534459147,
+ "best_checkpoint": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_S1/best_epoch300.pt",
+ "best_sha256": "f9f65b0be2c4712a045e892c8d5bd797172534fa143a122f5d5affb90e4f4095",
+ "best_copy": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_S1/best.pt",
+ "preparation_seconds_this_invocation": 21.25395379192196,
+ "training_and_validation_seconds_this_invocation": 5862.529602208058
+}

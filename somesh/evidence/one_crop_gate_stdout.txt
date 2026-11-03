@@ -1,0 +1,32 @@
+{
+ "field": "train0",
+ "well": "r02c05",
+ "crop": [
+  839,
+  1191,
+  256
+ ],
+ "steps": 200,
+ "lr": 0.001,
+ "seed": 438,
+ "start_loss": 0.06292279064655304,
+ "end_loss": 0.0003866972983814776,
+ "reduction": 0.9938544159531383,
+ "eval_mode_loss_after_training": 0.0003922337491530925,
+ "eval_output_range": [
+  0.10798246413469315,
+  0.8094571828842163
+ ],
+ "losses_finite": true,
+ "gradients_finite_every_step": true,
+ "parameters_changed": true,
+ "batchnorm_buffers_changed": true,
+ "criterion": "end <= 0.5 * start unless start < 0.0001",
+ "fresh_process_max_abs_diff": 0.0,
+ "fresh_process_atol": 1e-06,
+ "checkpoint_sha256": "3789d9be110b2f412d5e28843b8a1b3f1f3f24103801206eb029ffb61b8a07f9",
+ "torch": "2.15.0",
+ "passed": true
+}
+GATE PASSED
+python3 -m vspipe.gates --data ../vs_dataset --field train0 --out-dir   32.17s user 0.97s system 156% cpu 21.192 total

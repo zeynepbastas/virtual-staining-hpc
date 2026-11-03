@@ -1,0 +1,25 @@
+{
+ "checkpoint": "model.pt",
+ "sha256": "507153e124122063e823fce57ffe9abe43f4ddf7b2ea11cc8dc55f5cb8394230",
+ "config": {
+  "in_channels": 13,
+  "out_channels": 2,
+  "base_width": 16,
+  "depth": 2
+ },
+ "model_state": "trained",
+ "selected_epoch": 17,
+ "validation_mse_mean": 0.0044640233440618,
+ "fixed_input": "fixed_input_uint8.npy, numpy default_rng(438).integers(0, 256, (1, 13, 256, 256), uint8)",
+ "expected_output": "expected_output_float32.npy = run_tiles(model, fixed_input, cpu, batch 1)",
+ "fresh_process_max_abs_diff": 0.0,
+ "tolerance_atol": 1e-05,
+ "passed": true,
+ "contract": {
+  "input": "(N, 13, H, W) brightfield planes z=0..12 in numeric order, channel 0 of each RGB PNG; uint8 into vspipe.process.run_tiles (normalizes /255 once) or float32 /255 into model directly",
+  "output": "(N, 2, H, W) float32 in [0, 1] (sigmoid): channel 0 green neurons (anti-TuJ1), 1 blue nuclei (Hoechst)",
+  "geometry": "vspipe.tiling tile 256 overlap 16 (224 core), reflected padding, H and W of tiles divisible by 4",
+  "load": "from vspipe.model import load_checkpoint; model = load_checkpoint('model.pt', map_location='cpu')",
+  "pipeline": "python -m vspipe.run --weights model.pt ... (same checkpoint format as save_checkpoint)"
+ }
+}

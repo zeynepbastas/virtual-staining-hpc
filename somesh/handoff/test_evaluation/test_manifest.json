@@ -1,0 +1,344 @@
+{
+ "data_dir": "/Users/somesh/Desktop/financial softwares/csds438/vs_dataset",
+ "dataset_commit": null,
+ "digest": "26d47cc735fab490f71c6e01e7ada636b607ad830e726d50b6c12d7209bcc3fa",
+ "fields": [
+  {
+   "brightfield_stats": [
+    {
+     "max": 255,
+     "mean": 127.41889863554806,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.4067325871876,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.41658872553391,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.40958025084188,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.40806903655921,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.41274972298757,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43306523994218,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43914083159171,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.4711131681142,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.50441251268552,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.536631930634,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.55856954719415,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.57106101987178,
+     "min": 0
+    }
+   ],
+   "condition": "scott_1_0",
+   "date": "2016-2-6",
+   "files": {
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,depth_computation,value-MAXPROJECT,is_mask-false,kind,value-ORIGINAL.png": "90f4997a599fbae81a156ad4e5193767377ded751ea0d07f3902363204e4030d",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,depth_computation,value-MAXPROJECT,statistic,value-MEDIAN,kind,value-PREDICTED.png": "f270725f0605db47170a389927c4f91a39ed80011ab94d60095ad2afb66f1c31",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-0,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "8ce62428dcd96f52927e0b357a8dff135d52e81381ba95b7e921d70307c1afaa",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-1,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "c3ea1783907a2762cc66a058f2cf01fcaec3cb01db255e671cb4129b03b2cfab",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-10,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "c18e48cd8719b2096ac0e23254e203a800dadfc8781f13a16ec2a4104c2db207",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-11,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "3518bebb284b07a1d75f53fc27203503a49653869a7b8f16dbf4ac5650d7a930",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-12,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "d0d7792808e73f40c8e2edcb20ffd438d57efca502c6fefa76efaab5b2c82a5a",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-2,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "90aa3cc30eee33f93bbe821c3eabf8fa2cba151098f513830751b3d9f8425d80",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-3,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "5efcbf186a0587c54a824710647a5d40638d662a618f56a9e17af502ac16da6a",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-4,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "7aa5e7f942af6ff6b3e9e1d25b02c81be0dfa615cd5b408b071c9088a8d55dd4",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-5,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "e5468e6902c826ab5e3fff87ea5610c77328116f88d65b28c1a65e64122cc986",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-6,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "ed50125213f8509f399328295ac3854054d84045c2494811e4093dc82a6fcae7",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-7,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "b98d8240ccbb8e16a07e4d6806abd0f5f64d455e0563f9107a61bb44ce35bdcc",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-8,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "2b84fc61e4500f30437495fec54fac853e8c05e058fc993ce5ad72abe252078d",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c04,z_depth-9,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "f0c73ad077e262c6922985a3c2e6ab977f774c4e3bf8d3ef66ff56c9b808f2dc"
+   },
+   "fluorescence_stats": {
+    "blue": {
+     "max": 202,
+     "mean": 63.602146675569635,
+     "min": 36
+    },
+    "green": {
+     "max": 255,
+     "mean": 63.457152264029205,
+     "min": 31
+    },
+    "red": {
+     "max": 0,
+     "mean": 0.0,
+     "min": 0
+    }
+   },
+   "height": 1934,
+   "id": "test0",
+   "lab": "Rubin",
+   "n_files": 15,
+   "split": "test",
+   "well": "r03c04",
+   "width": 2574
+  },
+  {
+   "brightfield_stats": [
+    {
+     "max": 255,
+     "mean": 127.43254303628635,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.42612301542783,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43181298796272,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.42383543372848,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.42239050313917,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43210072755527,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.44769475919209,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.47419547178906,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.4969460129888,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.52081718044285,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.54801386967162,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.56342237679137,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.57847770173973,
+     "min": 0
+    }
+   ],
+   "condition": "scott_1_0",
+   "date": "2016-2-6",
+   "files": {
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,depth_computation,value-MAXPROJECT,is_mask-false,kind,value-ORIGINAL.png": "2abacb4a44f6c79676396aee2298fb06ddfe6f03cb108d5aabe6f824289c2219",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,depth_computation,value-MAXPROJECT,statistic,value-MEDIAN,kind,value-PREDICTED.png": "80f9b61515be89a867881c298da8aa2f08631f4d7ba38e6ac0b4b4c4f9fff998",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-0,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "e083df212c1888f7e72f0b207afe831041775252c25a151c9d0c9aa447dab23a",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-1,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "3c927fb4d99da46935604127da00cb6a6f8441ad0d9e4b0e28a175a23c1db69d",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-10,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "2c83c99642398ffaf3cd4ec8de4873600f891ed4a4f3a92c3e6f488a76175f29",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-11,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "566bb31377100e799a5f44fafb668723e708ceb5ad6d8b3830cbcf4293356c7d",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-12,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "690d977bb0ed4f28f53ae3501cfdce8578003fc230b260ab7b022e9dbc79b092",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-2,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "502434211e0b142324a64dd288c92f97b9ddea2b67ea09795b7b43703b6098d5",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-3,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "45d4b46ea917f218ec2734c3623114791f938a12b06ddd4b9bfb2e7d62c92e79",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-4,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "385e88d1f4534ea26d1ceb263626a7f3f14e1152381f581cc778e450788721eb",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-5,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "098e8674affe0d1c379a931b5645cbbf19c271df1b743270e1eebb339a7c2284",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-6,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "9b896e12a2efcf82c295724afa81a401150565e6afebc42bb78d621b47bb7bbf",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-7,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "21a3ddb32914767d332413e5d47eeba7e3aba81ebdd507a39665b903f05460c1",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-8,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "b2bff8e1527c2082c550e114e1966539c61c1e55216843d1278c3a72a7e080e9",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c06,z_depth-9,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "d85ed6adce5fad8f573555730f223d3ce77457b0b7c0a08726696a6315a75814"
+   },
+   "fluorescence_stats": {
+    "blue": {
+     "max": 184,
+     "mean": 63.81180750325135,
+     "min": 36
+    },
+    "green": {
+     "max": 255,
+     "mean": 63.34094004628764,
+     "min": 32
+    },
+    "red": {
+     "max": 0,
+     "mean": 0.0,
+     "min": 0
+    }
+   },
+   "height": 1870,
+   "id": "test1",
+   "lab": "Rubin",
+   "n_files": 15,
+   "split": "test",
+   "well": "r03c06",
+   "width": 2574
+  },
+  {
+   "brightfield_stats": [
+    {
+     "max": 255,
+     "mean": 127.44775428409696,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43734481247348,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43745320363504,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43673013854468,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.43828309184123,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.45849167328512,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.47092588396619,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.5002406950206,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.5233685856149,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.54396153427003,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.56486711204393,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.57427813054451,
+     "min": 0
+    },
+    {
+     "max": 255,
+     "mean": 127.57552962704816,
+     "min": 0
+    }
+   ],
+   "condition": "scott_1_0",
+   "date": "2016-2-6",
+   "files": {
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,depth_computation,value-MAXPROJECT,is_mask-false,kind,value-ORIGINAL.png": "54b98bed02a38dadc237b16e1161aabb04cc169c15668f9b0589b04ee42c90c5",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,depth_computation,value-MAXPROJECT,statistic,value-MEDIAN,kind,value-PREDICTED.png": "e072b66b9b63ec6ebad59e087b9235d649958741fc732d530183e065e7fe103b",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-0,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "3b6b52e7a96e697e0d56e0662127a7a527d1d6670fd169a0a473815b5f6020ab",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-1,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "67a8a45bc0b9ae2f8fccd08430261b9171f25d034a5f621df375a891d3d41e9b",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-10,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "8f8967b44d2205f55a53c17a6fb26b61d90852fceb7d349db225884264981feb",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-11,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "3dbf6674d90b9e8502cce3c4dfbd98c93c6fc11690b2b0d532309ba63572e443",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-12,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "d233074e1b29841d0c779316dbd043916febbf243759482ec572bfd41713d8b1",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-2,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "5581d5614bfcf96baeda5f3e50e74b9253732f467d35f7668b60ac1d5c90135d",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-3,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "5c8d649c39314b579dc561fba81cdda62a0babb485213a448fd8a1b87de8520e",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-4,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "f0a5649e78d48148d7da960c42b71489115cf936be234ba6fc0caa6b71385d23",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-5,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "d118311d5b63782214b645403f2874e19fb426246bcb784b3dbd81e01f4531da",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-6,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "f1090f1728426471225eed991116aaa8bd6749f84946060252a5d0d0e8524940",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-7,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "55555c4f7892f926990d813dbbe91edfcdab52e7f93e43ba4317e17daa970d77",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-8,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "58b5b55f232d1c49773da9b53885e1f0a97ce5d66e834946269fdf683dde325f",
+    "test/lab-Rubin,condition-scott_1_0,acquisition_date,year-2016,month-2,day-6,well-r03c07,z_depth-9,channel,value-BRIGHTFIELD,is_mask-false,kind,value-ORIGINAL.png": "a132fb4eb72eb2e571ddff41184967fc1b51d0e2f463bab2b380fd99a397228d"
+   },
+   "fluorescence_stats": {
+    "blue": {
+     "max": 190,
+     "mean": 63.46465703311634,
+     "min": 36
+    },
+    "green": {
+     "max": 255,
+     "mean": 63.42395781800163,
+     "min": 32
+    },
+    "red": {
+     "max": 0,
+     "mean": 0.0,
+     "min": 0
+    }
+   },
+   "height": 1934,
+   "id": "test2",
+   "lab": "Rubin",
+   "n_files": 15,
+   "split": "test",
+   "well": "r03c07",
+   "width": 2638
+  }
+ ],
+ "warnings": []
+}

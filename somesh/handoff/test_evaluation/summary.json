@@ -1,0 +1,221 @@
+{
+ "baseline_channel_means_green_blue": [
+  0.24863193388134816,
+  0.2499302673997405
+ ],
+ "batch": 32,
+ "checkpoint": "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/best_epoch017.pt",
+ "checkpoint_sha256": "507153e124122063e823fce57ffe9abe43f4ddf7b2ea11cc8dc55f5cb8394230",
+ "device": "cpu",
+ "evaluated": "2026-11-02T06:10:41+00:00",
+ "fields": [
+  {
+   "id": "test0",
+   "well": "r03c04"
+  },
+  {
+   "id": "test1",
+   "well": "r03c06"
+  },
+  {
+   "id": "test2",
+   "well": "r03c07"
+  }
+ ],
+ "model_config": {
+  "base_width": 16,
+  "depth": 2,
+  "in_channels": 13,
+  "out_channels": 2
+ },
+ "notes": [
+  "mean_over_fields weights each field equally; pixel_pooled weights by pixel count",
+  "three test fields only: no clinical accuracy claim",
+  "reference_isl, when present, is the dataset's own model and is not this project's result"
+ ],
+ "overlap": 16,
+ "panels": [
+  "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval/panels/test0_panel.png",
+  "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval/panels/test0_closeups.png",
+  "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval/panels/test1_panel.png",
+  "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval/panels/test1_closeups.png",
+  "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval/panels/test2_panel.png",
+  "/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/candidateB_lr3e-4_seed438/frozen_eval/panels/test2_closeups.png"
+ ],
+ "prediction": "unquantized float32 from the validation-selected checkpoint through vspipe tile/run_tiles/untile",
+ "scikit_image": "0.26.0",
+ "sources": {
+  "checkpoint:507153e12412": {
+   "kind": "model",
+   "per_field": [
+    {
+     "field": "test0",
+     "mse": 0.006072184269553313,
+     "mse_blue": 0.004403748895153309,
+     "mse_green": 0.00774061964395332,
+     "n_pixels": 4978116,
+     "ssim": 0.7559174248750309,
+     "ssim_blue": 0.8487844868726032,
+     "ssim_green": 0.6630503628774584,
+     "well": "r03c04"
+    },
+    {
+     "field": "test1",
+     "mse": 0.006460377502192174,
+     "mse_blue": 0.004292047799371386,
+     "mse_green": 0.00862870720501296,
+     "n_pixels": 4813380,
+     "ssim": 0.7521265060487259,
+     "ssim_blue": 0.8507957105468241,
+     "ssim_green": 0.6534573015506275,
+     "well": "r03c06"
+    },
+    {
+     "field": "test2",
+     "mse": 0.0063228809069441685,
+     "mse_blue": 0.004181750844714053,
+     "mse_green": 0.008464010969174283,
+     "n_pixels": 5101892,
+     "ssim": 0.7533178342672775,
+     "ssim_blue": 0.8524059387328803,
+     "ssim_green": 0.6542297298016746,
+     "well": "r03c07"
+    }
+   ],
+   "summary": {
+    "mean_over_fields_mse": 0.006285147559563219,
+    "mean_over_fields_mse_blue": 0.004292515846412916,
+    "mean_over_fields_mse_green": 0.008277779272713523,
+    "mean_over_fields_ssim": 0.753787255063678,
+    "mean_over_fields_ssim_blue": 0.8506620453841025,
+    "mean_over_fields_ssim_green": 0.6569124647432535,
+    "pixel_pooled_mse": 0.006283522932780951,
+    "pixel_pooled_mse_blue": 0.004291600477481895,
+    "pixel_pooled_mse_green": 0.008275445388080008,
+    "pixel_pooled_ssim": 0.753801723371442,
+    "pixel_pooled_ssim_blue": 0.8506750600640997,
+    "pixel_pooled_ssim_green": 0.6569283866787844
+   }
+  },
+  "reference_isl": {
+   "kind": "reference",
+   "per_field": [
+    {
+     "field": "test0",
+     "mse": 0.003636063276847673,
+     "mse_blue": 0.0025758712714862033,
+     "mse_green": 0.004696255282209142,
+     "n_pixels": 4978116,
+     "ssim": 0.8534002714496377,
+     "ssim_blue": 0.9207476412773588,
+     "ssim_green": 0.7860529016219167,
+     "well": "r03c04"
+    },
+    {
+     "field": "test1",
+     "mse": 0.0037959453230894595,
+     "mse_blue": 0.002279916413942597,
+     "mse_green": 0.005311974232236322,
+     "n_pixels": 4813380,
+     "ssim": 0.8498499550155764,
+     "ssim_blue": 0.9261763158106091,
+     "ssim_green": 0.7735235942205436,
+     "well": "r03c06"
+    },
+    {
+     "field": "test2",
+     "mse": 0.0035168381740194442,
+     "mse_blue": 0.0020024193232474645,
+     "mse_green": 0.005031257024791426,
+     "n_pixels": 5101892,
+     "ssim": 0.8510451389922038,
+     "ssim_blue": 0.9288722656996932,
+     "ssim_green": 0.7732180122847145,
+     "well": "r03c07"
+    }
+   ],
+   "summary": {
+    "mean_over_fields_mse": 0.003649615591318859,
+    "mean_over_fields_mse_blue": 0.0022860690028920884,
+    "mean_over_fields_mse_green": 0.00501316217974563,
+    "mean_over_fields_ssim": 0.8514317884858059,
+    "mean_over_fields_ssim_blue": 0.9252654075958869,
+    "mean_over_fields_ssim_green": 0.7775981693757249,
+    "pixel_pooled_mse": 0.0036468935490074237,
+    "pixel_pooled_mse_blue": 0.0022837797004274974,
+    "pixel_pooled_mse_green": 0.005010007397587351,
+    "pixel_pooled_ssim": 0.8514460718033985,
+    "pixel_pooled_ssim_blue": 0.9252853079095698,
+    "pixel_pooled_ssim_green": 0.7776068356972273
+   }
+  },
+  "train_mean_baseline": {
+   "kind": "baseline",
+   "per_field": [
+    {
+     "field": "test0",
+     "mse": 0.015865435960609086,
+     "mse_blue": 0.015879686031541437,
+     "mse_green": 0.015851185889676742,
+     "n_pixels": 4978116,
+     "ssim": 0.6110002533628547,
+     "ssim_blue": 0.6358506853602809,
+     "ssim_green": 0.5861498213654284,
+     "well": "r03c04"
+    },
+    {
+     "field": "test1",
+     "mse": 0.015817543220812868,
+     "mse_blue": 0.016002540830869227,
+     "mse_green": 0.01563254561075651,
+     "n_pixels": 4813380,
+     "ssim": 0.6034010711406039,
+     "ssim_blue": 0.6363894087516931,
+     "ssim_green": 0.5704127335295148,
+     "well": "r03c06"
+    },
+    {
+     "field": "test2",
+     "mse": 0.015812432593229855,
+     "mse_blue": 0.015795049483308184,
+     "mse_green": 0.015829815703151527,
+     "n_pixels": 5101892,
+     "ssim": 0.6087765467079527,
+     "ssim_blue": 0.640493760254245,
+     "ssim_green": 0.5770593331616605,
+     "well": "r03c07"
+    }
+   ],
+   "summary": {
+    "mean_over_fields_mse": 0.015831803924883935,
+    "mean_over_fields_mse_blue": 0.015892425448572948,
+    "mean_over_fields_mse_green": 0.015771182401194926,
+    "mean_over_fields_ssim": 0.6077259570704704,
+    "mean_over_fields_ssim_blue": 0.6375779514554063,
+    "mean_over_fields_ssim_green": 0.5778739626855346,
+    "pixel_pooled_mse": 0.01583180067145356,
+    "pixel_pooled_mse_blue": 0.015890398188214555,
+    "pixel_pooled_mse_green": 0.01577320315469256,
+    "pixel_pooled_ssim": 0.6077825259446253,
+    "pixel_pooled_ssim_blue": 0.6376153306548688,
+    "pixel_pooled_ssim_green": 0.5779497212343818
+   }
+  }
+ },
+ "ssim_settings": {
+  "channel_axis": null,
+  "data_range": 1.0,
+  "gaussian_weights": false,
+  "use_sample_covariance": true,
+  "win_size": 7
+ },
+ "test_manifest_digest": "26d47cc735fab490f71c6e01e7ada636b607ad830e726d50b6c12d7209bcc3fa",
+ "tile": 256,
+ "training": {
+  "config_digest": "c3d52a0c8f0e6758f8ca22e1e2c368c2578459cec5ca6348d831248715c1338d",
+  "data_manifest_digest": "dac66e35d17c0c40b6cee40cb33325fc3a7a1ffc1986a44f0d6436ec253dd4de",
+  "epoch": 17,
+  "seed": 438,
+  "validation_mse_mean": 0.0044640233440618
+ }
+}

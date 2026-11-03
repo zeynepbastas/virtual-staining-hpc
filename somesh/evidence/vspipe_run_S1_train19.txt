@@ -1,0 +1,9 @@
+vspipe 0.1.0  commit=4124da8  node=someshs-MacBook-Air-5432.local  slurm_job=none
+fields: train19=train/r07c05
+device=cpu workers=1 threads=4 batch=32 tile=256 overlap=16 weights=/Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/somesh/runs/v2_S1/best_epoch300.pt trials=1
+model: 118,818 parameters, config {'in_channels': 13, 'out_channels': 2, 'base_width': 16, 'depth': 2}
+warm-up pass (not recorded) ...
+trial 1 train19 (1870x2638, 108 tiles): read=1.544 tile=0.015 process=2.779 h2d=0.000 d2h=0.000 reassemble=0.004 write=0.295 total=4.639 s  (38.9 tiles/s)
+medians over trials:
+  train19: total=4.639 s  process=2.779 s  38.9 tiles/s
+rows written to /Users/somesh/Desktop/financial softwares/csds438/virtual-staining-hpc/results/raw/somesh/local_20261102-225014.csv
