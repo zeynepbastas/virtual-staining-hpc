@@ -1,0 +1,219 @@
+/var/spool/slurm/job63357/slurm_script: line 35: hostname: command not found
+job 63357 on 
+Sat Nov 28 00:15:56 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.211.01             Driver Version: 570.211.01     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 2080 Ti     Off |   00000000:81:00.0 Off |                  N/A |
+| 27%   32C    P8              3W /  250W |       1MiB /  11264MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+torch 2.4.1+cu121 cuda True NVIDIA GeForce RTX 2080 Ti
+vspipe 0.1.0  commit=6c34e3d  node=class19t  slurm_job=63357
+fields: test0=test/r03c04, test1=test/r03c06, test2=test/r03c07, train0=train/r02c05, train1=train/r02c06, train2=train/r02c09
+device=cuda workers=1 threads=4 batch=1 tile=256 overlap=16 weights=random trials=5
+model: 118,818 parameters, config {'in_channels': 13, 'out_channels': 2, 'base_width': 16, 'depth': 2}
+warm-up pass (not recorded) ...
+trial 1 test0 (1934x2574, 108 tiles): read=3.576 tile=0.066 process=0.182 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.476 total=4.376 s  (594.7 tiles/s)
+trial 1 test1 (1870x2574, 108 tiles): read=4.086 tile=0.068 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.459 total=4.871 s  (595.1 tiles/s)
+trial 1 test2 (1934x2638, 108 tiles): read=4.277 tile=0.064 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.490 total=5.087 s  (598.1 tiles/s)
+trial 1 train0 (1934x2638, 108 tiles): read=4.208 tile=0.063 process=0.180 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.474 total=5.001 s  (599.2 tiles/s)
+trial 1 train1 (1870x2574, 108 tiles): read=3.882 tile=0.068 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.443 total=4.650 s  (595.2 tiles/s)
+trial 1 train2 (1934x2574, 108 tiles): read=3.912 tile=0.067 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.469 total=4.704 s  (596.6 tiles/s)
+trial 2 test0 (1934x2574, 108 tiles): read=3.590 tile=0.068 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.469 total=4.383 s  (595.5 tiles/s)
+trial 2 test1 (1870x2574, 108 tiles): read=3.519 tile=0.068 process=0.180 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.458 total=4.300 s  (599.4 tiles/s)
+trial 2 test2 (1934x2638, 108 tiles): read=3.699 tile=0.063 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.493 total=4.513 s  (596.1 tiles/s)
+trial 2 train0 (1934x2638, 108 tiles): read=3.629 tile=0.063 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.476 total=4.424 s  (597.0 tiles/s)
+trial 2 train1 (1870x2574, 108 tiles): read=3.328 tile=0.067 process=0.183 h2d=0.026 d2h=0.014 reassemble=0.015 write=0.442 total=4.096 s  (590.1 tiles/s)
+trial 2 train2 (1934x2574, 108 tiles): read=3.355 tile=0.067 process=0.180 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.472 total=4.149 s  (599.3 tiles/s)
+trial 3 test0 (1934x2574, 108 tiles): read=3.597 tile=0.066 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.468 total=4.387 s  (598.0 tiles/s)
+trial 3 test1 (1870x2574, 108 tiles): read=3.519 tile=0.068 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.468 total=4.310 s  (598.0 tiles/s)
+trial 3 test2 (1934x2638, 108 tiles): read=3.696 tile=0.063 process=0.182 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.491 total=4.508 s  (594.9 tiles/s)
+trial 3 train0 (1934x2638, 108 tiles): read=3.633 tile=0.063 process=0.180 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.472 total=4.424 s  (599.7 tiles/s)
+trial 3 train1 (1870x2574, 108 tiles): read=3.332 tile=0.067 process=0.181 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.443 total=4.098 s  (598.1 tiles/s)
+trial 3 train2 (1934x2574, 108 tiles): read=3.339 tile=0.067 process=0.179 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.469 total=4.129 s  (602.4 tiles/s)
+trial 4 test0 (1934x2574, 108 tiles): read=3.594 tile=0.066 process=0.179 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.471 total=4.386 s  (602.8 tiles/s)
+trial 4 test1 (1870x2574, 108 tiles): read=3.525 tile=0.067 process=0.180 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.456 total=4.303 s  (601.3 tiles/s)
+trial 4 test2 (1934x2638, 108 tiles): read=3.693 tile=0.064 process=0.179 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.496 total=4.509 s  (602.0 tiles/s)
+trial 4 train0 (1934x2638, 108 tiles): read=3.627 tile=0.064 process=0.178 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.479 total=4.423 s  (606.1 tiles/s)
+trial 4 train1 (1870x2574, 108 tiles): read=3.338 tile=0.067 process=0.179 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.446 total=4.105 s  (603.5 tiles/s)
+trial 4 train2 (1934x2574, 108 tiles): read=3.341 tile=0.066 process=0.178 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.468 total=4.128 s  (605.7 tiles/s)
+trial 5 test0 (1934x2574, 108 tiles): read=3.589 tile=0.067 process=0.178 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.469 total=4.377 s  (607.4 tiles/s)
+trial 5 test1 (1870x2574, 108 tiles): read=3.515 tile=0.068 process=0.179 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.461 total=4.297 s  (604.1 tiles/s)
+trial 5 test2 (1934x2638, 108 tiles): read=3.687 tile=0.063 process=0.178 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.494 total=4.499 s  (605.4 tiles/s)
+trial 5 train0 (1934x2638, 108 tiles): read=3.624 tile=0.063 process=0.178 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.474 total=4.415 s  (607.6 tiles/s)
+trial 5 train1 (1870x2574, 108 tiles): read=3.325 tile=0.068 process=0.178 h2d=0.025 d2h=0.014 reassemble=0.015 write=0.443 total=4.089 s  (605.3 tiles/s)
+trial 5 train2 (1934x2574, 108 tiles): read=3.333 tile=0.066 process=0.180 h2d=0.025 d2h=0.014 reassemble=0.016 write=0.468 total=4.122 s  (600.0 tiles/s)
+medians over trials:
+  test0: total=4.383 s  process=0.181 s  598.0 tiles/s
+  test1: total=4.303 s  process=0.180 s  599.4 tiles/s
+  test2: total=4.509 s  process=0.181 s  598.1 tiles/s
+  train0: total=4.424 s  process=0.180 s  599.7 tiles/s
+  train1: total=4.098 s  process=0.181 s  598.1 tiles/s
+  train2: total=4.129 s  process=0.180 s  600.0 tiles/s
+rows written to /scratch/markov2/users/zxb101/virtual-staining-hpc/results/raw/zeynep/63357.csv
+vspipe 0.1.0  commit=6c34e3d  node=class19t  slurm_job=63357
+fields: test0=test/r03c04, test1=test/r03c06, test2=test/r03c07, train0=train/r02c05, train1=train/r02c06, train2=train/r02c09
+device=cuda workers=1 threads=4 batch=8 tile=256 overlap=16 weights=random trials=5
+model: 118,818 parameters, config {'in_channels': 13, 'out_channels': 2, 'base_width': 16, 'depth': 2}
+warm-up pass (not recorded) ...
+trial 1 test0 (1934x2574, 108 tiles): read=3.615 tile=0.066 process=0.094 h2d=0.013 d2h=0.014 reassemble=0.016 write=0.476 total=4.315 s  (1144.6 tiles/s)
+trial 1 test1 (1870x2574, 108 tiles): read=3.505 tile=0.065 process=0.094 h2d=0.013 d2h=0.013 reassemble=0.015 write=0.467 total=4.193 s  (1145.6 tiles/s)
+trial 1 test2 (1934x2638, 108 tiles): read=3.686 tile=0.064 process=0.094 h2d=0.013 d2h=0.007 reassemble=0.016 write=0.493 total=4.395 s  (1145.3 tiles/s)
+trial 1 train0 (1934x2638, 108 tiles): read=3.625 tile=0.064 process=0.094 h2d=0.013 d2h=0.011 reassemble=0.016 write=0.474 total=4.318 s  (1146.2 tiles/s)
+trial 1 train1 (1870x2574, 108 tiles): read=3.326 tile=0.067 process=0.094 h2d=0.013 d2h=0.009 reassemble=0.015 write=0.442 total=3.987 s  (1149.5 tiles/s)
+trial 1 train2 (1934x2574, 108 tiles): read=3.322 tile=0.065 process=0.094 h2d=0.013 d2h=0.006 reassemble=0.016 write=0.460 total=3.996 s  (1146.3 tiles/s)
+trial 2 test0 (1934x2574, 108 tiles): read=3.570 tile=0.064 process=0.094 h2d=0.013 d2h=0.006 reassemble=0.016 write=0.465 total=4.248 s  (1154.9 tiles/s)
+trial 2 test1 (1870x2574, 108 tiles): read=3.508 tile=0.068 process=0.094 h2d=0.013 d2h=0.006 reassemble=0.015 write=0.458 total=4.184 s  (1146.0 tiles/s)
+trial 2 test2 (1934x2638, 108 tiles): read=3.679 tile=0.064 process=0.094 h2d=0.013 d2h=0.007 reassemble=0.016 write=0.502 total=4.397 s  (1145.3 tiles/s)
+trial 2 train0 (1934x2638, 108 tiles): read=3.626 tile=0.064 process=0.094 h2d=0.013 d2h=0.007 reassemble=0.016 write=0.473 total=4.315 s  (1144.9 tiles/s)
+trial 2 train1 (1870x2574, 108 tiles): read=3.332 tile=0.068 process=0.094 h2d=0.013 d2h=0.009 reassemble=0.015 write=0.441 total=3.993 s  (1144.8 tiles/s)
+trial 2 train2 (1934x2574, 108 tiles): read=3.343 tile=0.070 process=0.094 h2d=0.013 d2h=0.014 reassemble=0.015 write=0.471 total=4.042 s  (1143.4 tiles/s)
+trial 3 test0 (1934x2574, 108 tiles): read=3.586 tile=0.066 process=0.094 h2d=0.013 d2h=0.007 reassemble=0.016 write=0.469 total=4.273 s  (1145.1 tiles/s)
+trial 3 test1 (1870x2574, 108 tiles): read=3.509 tile=0.068 process=0.094 h2d=0.013 d2h=0.007 reassemble=0.015 write=0.457 total=4.184 s  (1145.9 tiles/s)
+trial 3 test2 (1934x2638, 108 tiles): read=3.690 tile=0.064 process=0.094 h2d=0.013 d2h=0.012 reassemble=0.016 write=0.496 total=4.405 s  (1144.8 tiles/s)
+trial 3 train0 (1934x2638, 108 tiles): read=3.622 tile=0.064 process=0.094 h2d=0.013 d2h=0.009 reassemble=0.016 write=0.541 total=4.381 s  (1145.4 tiles/s)
+trial 3 train1 (1870x2574, 108 tiles): read=3.324 tile=0.067 process=0.094 h2d=0.013 d2h=0.012 reassemble=0.015 write=0.441 total=3.989 s  (1145.6 tiles/s)
+trial 3 train2 (1934x2574, 108 tiles): read=3.334 tile=0.066 process=0.094 h2d=0.013 d2h=0.011 reassemble=0.016 write=0.470 total=4.024 s  (1145.8 tiles/s)
+trial 4 test0 (1934x2574, 108 tiles): read=3.581 tile=0.065 process=0.094 h2d=0.013 d2h=0.006 reassemble=0.016 write=0.469 total=4.264 s  (1150.8 tiles/s)
+trial 4 test1 (1870x2574, 108 tiles): read=3.540 tile=0.066 process=0.094 h2d=0.013 d2h=0.006 reassemble=0.015 write=0.458 total=4.212 s  (1149.7 tiles/s)
+trial 4 test2 (1934x2638, 108 tiles): read=3.684 tile=0.064 process=0.094 h2d=0.013 d2h=0.007 reassemble=0.016 write=0.492 total=4.392 s  (1146.2 tiles/s)
+trial 4 train0 (1934x2638, 108 tiles): read=3.625 tile=0.064 process=0.094 h2d=0.013 d2h=0.012 reassemble=0.016 write=0.475 total=4.322 s  (1146.2 tiles/s)
+trial 4 train1 (1870x2574, 108 tiles): read=3.330 tile=0.066 process=0.094 h2d=0.013 d2h=0.011 reassemble=0.015 write=0.444 total=3.995 s  (1146.0 tiles/s)
+trial 4 train2 (1934x2574, 108 tiles): read=3.335 tile=0.067 process=0.094 h2d=0.013 d2h=0.012 reassemble=0.016 write=0.468 total=4.026 s  (1145.5 tiles/s)
+trial 5 test0 (1934x2574, 108 tiles): read=3.582 tile=0.064 process=0.094 h2d=0.013 d2h=0.012 reassemble=0.016 write=0.470 total=4.272 s  (1145.2 tiles/s)
+trial 5 test1 (1870x2574, 108 tiles): read=3.516 tile=0.067 process=0.094 h2d=0.013 d2h=0.011 reassemble=0.015 write=0.462 total=4.200 s  (1150.4 tiles/s)
+trial 5 test2 (1934x2638, 108 tiles): read=3.690 tile=0.064 process=0.094 h2d=0.013 d2h=0.011 reassemble=0.016 write=0.495 total=4.405 s  (1144.4 tiles/s)
+trial 5 train0 (1934x2638, 108 tiles): read=3.632 tile=0.064 process=0.094 h2d=0.013 d2h=0.014 reassemble=0.016 write=0.474 total=4.329 s  (1144.8 tiles/s)
+trial 5 train1 (1870x2574, 108 tiles): read=3.335 tile=0.066 process=0.094 h2d=0.013 d2h=0.006 reassemble=0.015 write=0.443 total=3.994 s  (1144.8 tiles/s)
+trial 5 train2 (1934x2574, 108 tiles): read=3.341 tile=0.065 process=0.094 h2d=0.013 d2h=0.006 reassemble=0.016 write=0.467 total=4.023 s  (1144.4 tiles/s)
+medians over trials:
+  test0: total=4.272 s  process=0.094 s  1145.2 tiles/s
+  test1: total=4.193 s  process=0.094 s  1146.0 tiles/s
+  test2: total=4.397 s  process=0.094 s  1145.3 tiles/s
+  train0: total=4.322 s  process=0.094 s  1145.4 tiles/s
+  train1: total=3.993 s  process=0.094 s  1145.6 tiles/s
+  train2: total=4.024 s  process=0.094 s  1145.5 tiles/s
+rows written to /scratch/markov2/users/zxb101/virtual-staining-hpc/results/raw/zeynep/63357.csv
+vspipe 0.1.0  commit=6c34e3d  node=class19t  slurm_job=63357
+fields: test0=test/r03c04, test1=test/r03c06, test2=test/r03c07, train0=train/r02c05, train1=train/r02c06, train2=train/r02c09
+device=cuda workers=1 threads=4 batch=32 tile=256 overlap=16 weights=random trials=5
+model: 118,818 parameters, config {'in_channels': 13, 'out_channels': 2, 'base_width': 16, 'depth': 2}
+warm-up pass (not recorded) ...
+trial 1 test0 (1934x2574, 108 tiles): read=3.567 tile=0.066 process=0.092 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.470 total=4.260 s  (1167.7 tiles/s)
+trial 1 test1 (1870x2574, 108 tiles): read=3.502 tile=0.067 process=0.093 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.455 total=4.182 s  (1167.4 tiles/s)
+trial 1 test2 (1934x2638, 108 tiles): read=3.663 tile=0.064 process=0.093 h2d=0.012 d2h=0.005 reassemble=0.016 write=0.485 total=4.359 s  (1167.1 tiles/s)
+trial 1 train0 (1934x2638, 108 tiles): read=3.608 tile=0.064 process=0.093 h2d=0.012 d2h=0.006 reassemble=0.016 write=0.477 total=4.295 s  (1167.3 tiles/s)
+trial 1 train1 (1870x2574, 108 tiles): read=3.320 tile=0.067 process=0.092 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.443 total=3.987 s  (1167.9 tiles/s)
+trial 1 train2 (1934x2574, 108 tiles): read=3.306 tile=0.066 process=0.092 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.467 total=3.996 s  (1167.9 tiles/s)
+trial 2 test0 (1934x2574, 108 tiles): read=3.557 tile=0.066 process=0.092 h2d=0.012 d2h=0.016 reassemble=0.016 write=0.461 total=4.240 s  (1168.4 tiles/s)
+trial 2 test1 (1870x2574, 108 tiles): read=3.488 tile=0.067 process=0.093 h2d=0.012 d2h=0.005 reassemble=0.015 write=0.451 total=4.152 s  (1167.3 tiles/s)
+trial 2 test2 (1934x2638, 108 tiles): read=3.659 tile=0.064 process=0.092 h2d=0.012 d2h=0.005 reassemble=0.016 write=0.482 total=4.351 s  (1168.0 tiles/s)
+trial 2 train0 (1934x2638, 108 tiles): read=3.602 tile=0.064 process=0.092 h2d=0.012 d2h=0.005 reassemble=0.017 write=0.468 total=4.282 s  (1167.8 tiles/s)
+trial 2 train1 (1870x2574, 108 tiles): read=3.303 tile=0.067 process=0.093 h2d=0.012 d2h=0.009 reassemble=0.016 write=0.441 total=3.961 s  (1167.5 tiles/s)
+trial 2 train2 (1934x2574, 108 tiles): read=3.306 tile=0.067 process=0.092 h2d=0.012 d2h=0.005 reassemble=0.016 write=0.465 total=3.984 s  (1167.8 tiles/s)
+trial 3 test0 (1934x2574, 108 tiles): read=3.574 tile=0.066 process=0.092 h2d=0.012 d2h=0.006 reassemble=0.015 write=0.466 total=4.253 s  (1167.7 tiles/s)
+trial 3 test1 (1870x2574, 108 tiles): read=3.487 tile=0.066 process=0.093 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.458 total=4.168 s  (1167.4 tiles/s)
+trial 3 test2 (1934x2638, 108 tiles): read=3.662 tile=0.064 process=0.092 h2d=0.012 d2h=0.006 reassemble=0.016 write=0.492 total=4.364 s  (1172.1 tiles/s)
+trial 3 train0 (1934x2638, 108 tiles): read=3.619 tile=0.064 process=0.092 h2d=0.012 d2h=0.017 reassemble=0.016 write=0.476 total=4.316 s  (1167.6 tiles/s)
+trial 3 train1 (1870x2574, 108 tiles): read=3.316 tile=0.067 process=0.093 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.438 total=3.978 s  (1167.1 tiles/s)
+trial 3 train2 (1934x2574, 108 tiles): read=3.308 tile=0.067 process=0.092 h2d=0.012 d2h=0.006 reassemble=0.015 write=0.469 total=3.990 s  (1167.6 tiles/s)
+trial 4 test0 (1934x2574, 108 tiles): read=3.557 tile=0.066 process=0.093 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.467 total=4.247 s  (1167.3 tiles/s)
+trial 4 test1 (1870x2574, 108 tiles): read=3.485 tile=0.066 process=0.092 h2d=0.012 d2h=0.018 reassemble=0.015 write=0.458 total=4.166 s  (1167.7 tiles/s)
+trial 4 test2 (1934x2638, 108 tiles): read=3.662 tile=0.064 process=0.093 h2d=0.012 d2h=0.017 reassemble=0.016 write=0.492 total=4.374 s  (1167.1 tiles/s)
+trial 4 train0 (1934x2638, 108 tiles): read=3.616 tile=0.064 process=0.092 h2d=0.012 d2h=0.017 reassemble=0.016 write=0.471 total=4.308 s  (1167.6 tiles/s)
+trial 4 train1 (1870x2574, 108 tiles): read=3.314 tile=0.067 process=0.092 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.439 total=3.976 s  (1167.7 tiles/s)
+trial 4 train2 (1934x2574, 108 tiles): read=3.311 tile=0.066 process=0.093 h2d=0.012 d2h=0.005 reassemble=0.016 write=0.461 total=3.984 s  (1167.1 tiles/s)
+trial 5 test0 (1934x2574, 108 tiles): read=3.555 tile=0.067 process=0.093 h2d=0.012 d2h=0.005 reassemble=0.016 write=0.462 total=4.229 s  (1167.1 tiles/s)
+trial 5 test1 (1870x2574, 108 tiles): read=3.483 tile=0.068 process=0.093 h2d=0.012 d2h=0.005 reassemble=0.015 write=0.452 total=4.147 s  (1167.2 tiles/s)
+trial 5 test2 (1934x2638, 108 tiles): read=3.657 tile=0.064 process=0.093 h2d=0.012 d2h=0.006 reassemble=0.016 write=0.490 total=4.358 s  (1167.3 tiles/s)
+trial 5 train0 (1934x2638, 108 tiles): read=3.613 tile=0.064 process=0.093 h2d=0.012 d2h=0.017 reassemble=0.016 write=0.471 total=4.305 s  (1166.9 tiles/s)
+trial 5 train1 (1870x2574, 108 tiles): read=3.314 tile=0.067 process=0.092 h2d=0.012 d2h=0.017 reassemble=0.015 write=0.445 total=3.983 s  (1168.0 tiles/s)
+trial 5 train2 (1934x2574, 108 tiles): read=3.309 tile=0.065 process=0.093 h2d=0.012 d2h=0.016 reassemble=0.015 write=0.464 total=3.995 s  (1167.4 tiles/s)
+medians over trials:
+  test0: total=4.247 s  process=0.092 s  1167.7 tiles/s
+  test1: total=4.166 s  process=0.093 s  1167.4 tiles/s
+  test2: total=4.359 s  process=0.093 s  1167.3 tiles/s
+  train0: total=4.305 s  process=0.092 s  1167.6 tiles/s
+  train1: total=3.978 s  process=0.092 s  1167.7 tiles/s
+  train2: total=3.990 s  process=0.092 s  1167.6 tiles/s
+rows written to /scratch/markov2/users/zxb101/virtual-staining-hpc/results/raw/zeynep/63357.csv
+vspipe 0.1.0  commit=6c34e3d  node=class19t  slurm_job=63357
+fields: test0=test/r03c04, test1=test/r03c06, test2=test/r03c07, train0=train/r02c05, train1=train/r02c06, train2=train/r02c09
+device=cuda workers=1 threads=4 batch=128 tile=256 overlap=16 weights=random trials=5
+model: 118,818 parameters, config {'in_channels': 13, 'out_channels': 2, 'base_width': 16, 'depth': 2}
+warm-up pass (not recorded) ...
+trial 1 test0 (1934x2574, 108 tiles): read=3.576 tile=0.066 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.473 total=4.272 s  (1164.6 tiles/s)
+trial 1 test1 (1870x2574, 108 tiles): read=3.515 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.456 total=4.193 s  (1165.0 tiles/s)
+trial 1 test2 (1934x2638, 108 tiles): read=3.698 tile=0.064 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.494 total=4.412 s  (1163.9 tiles/s)
+trial 1 train0 (1934x2638, 108 tiles): read=3.630 tile=0.064 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.475 total=4.324 s  (1165.3 tiles/s)
+trial 1 train1 (1870x2574, 108 tiles): read=3.326 tile=0.068 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.443 total=3.992 s  (1165.2 tiles/s)
+trial 1 train2 (1934x2574, 108 tiles): read=3.347 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.468 total=4.037 s  (1165.5 tiles/s)
+trial 2 test0 (1934x2574, 108 tiles): read=3.591 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.469 total=4.283 s  (1165.2 tiles/s)
+trial 2 test1 (1870x2574, 108 tiles): read=3.519 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.456 total=4.197 s  (1165.9 tiles/s)
+trial 2 test2 (1934x2638, 108 tiles): read=3.697 tile=0.064 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.499 total=4.416 s  (1165.7 tiles/s)
+trial 2 train0 (1934x2638, 108 tiles): read=3.626 tile=0.064 process=0.093 h2d=0.011 d2h=0.018 reassemble=0.014 write=0.475 total=4.321 s  (1165.9 tiles/s)
+trial 2 train1 (1870x2574, 108 tiles): read=3.331 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.445 total=3.999 s  (1164.5 tiles/s)
+trial 2 train2 (1934x2574, 108 tiles): read=3.348 tile=0.066 process=0.092 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.469 total=4.039 s  (1169.4 tiles/s)
+trial 3 test0 (1934x2574, 108 tiles): read=3.593 tile=0.066 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.468 total=4.283 s  (1165.7 tiles/s)
+trial 3 test1 (1870x2574, 108 tiles): read=3.525 tile=0.068 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.460 total=4.208 s  (1165.3 tiles/s)
+trial 3 test2 (1934x2638, 108 tiles): read=3.695 tile=0.064 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.493 total=4.408 s  (1165.4 tiles/s)
+trial 3 train0 (1934x2638, 108 tiles): read=3.630 tile=0.063 process=0.092 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.473 total=4.322 s  (1169.8 tiles/s)
+trial 3 train1 (1870x2574, 108 tiles): read=3.334 tile=0.068 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.443 total=4.000 s  (1165.3 tiles/s)
+trial 3 train2 (1934x2574, 108 tiles): read=3.342 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.467 total=4.032 s  (1165.2 tiles/s)
+trial 4 test0 (1934x2574, 108 tiles): read=3.591 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.467 total=4.281 s  (1165.1 tiles/s)
+trial 4 test1 (1870x2574, 108 tiles): read=3.519 tile=0.068 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.457 total=4.199 s  (1165.7 tiles/s)
+trial 4 test2 (1934x2638, 108 tiles): read=3.697 tile=0.063 process=0.093 h2d=0.011 d2h=0.018 reassemble=0.014 write=0.493 total=4.409 s  (1165.9 tiles/s)
+trial 4 train0 (1934x2638, 108 tiles): read=3.633 tile=0.064 process=0.093 h2d=0.011 d2h=0.018 reassemble=0.014 write=0.475 total=4.327 s  (1165.2 tiles/s)
+trial 4 train1 (1870x2574, 108 tiles): read=3.330 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.442 total=3.994 s  (1165.6 tiles/s)
+trial 4 train2 (1934x2574, 108 tiles): read=3.386 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.467 total=4.076 s  (1165.5 tiles/s)
+trial 5 test0 (1934x2574, 108 tiles): read=3.595 tile=0.067 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.467 total=4.284 s  (1165.5 tiles/s)
+trial 5 test1 (1870x2574, 108 tiles): read=3.519 tile=0.068 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.458 total=4.200 s  (1165.3 tiles/s)
+trial 5 test2 (1934x2638, 108 tiles): read=3.696 tile=0.064 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.014 write=0.493 total=4.408 s  (1165.4 tiles/s)
+trial 5 train0 (1934x2638, 108 tiles): read=3.628 tile=0.064 process=0.093 h2d=0.011 d2h=0.018 reassemble=0.014 write=0.485 total=4.332 s  (1165.2 tiles/s)
+trial 5 train1 (1870x2574, 108 tiles): read=3.330 tile=0.068 process=0.093 h2d=0.012 d2h=0.018 reassemble=0.013 write=0.444 total=3.997 s  (1165.8 tiles/s)
+trial 5 train2 (1934x2574, 108 tiles): read=3.343 tile=0.067 process=0.093 h2d=0.011 d2h=0.018 reassemble=0.014 write=0.466 total=4.032 s  (1165.4 tiles/s)
+medians over trials:
+  test0: total=4.283 s  process=0.093 s  1165.2 tiles/s
+  test1: total=4.199 s  process=0.093 s  1165.3 tiles/s
+  test2: total=4.409 s  process=0.093 s  1165.4 tiles/s
+  train0: total=4.324 s  process=0.093 s  1165.3 tiles/s
+  train1: total=3.997 s  process=0.093 s  1165.3 tiles/s
+  train2: total=4.037 s  process=0.093 s  1165.5 tiles/s
+rows written to /scratch/markov2/users/zxb101/virtual-staining-hpc/results/raw/zeynep/63357.csv
+vspipe 0.1.0  commit=0e3099b  node=class19t  slurm_job=63357
+fields: test0=test/r03c04, test1=test/r03c06, test2=test/r03c07, train0=train/r02c05, train1=train/r02c06, train2=train/r02c09
+device=cuda workers=1 threads=4 batch=512 tile=256 overlap=16 weights=random trials=5
+model: 118,818 parameters, config {'in_channels': 13, 'out_channels': 2, 'base_width': 16, 'depth': 2}
+warm-up pass (not recorded) ...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/markov2/users/zxb101/virtual-staining-hpc/vspipe/run.py", line 265, in <module>
+    main()
+  File "/scratch/markov2/users/zxb101/virtual-staining-hpc/vspipe/run.py", line 219, in main
+    warm_up(model, device, args.batch, args.tile, warmup_batches)
+  File "/scratch/markov2/users/zxb101/virtual-staining-hpc/vspipe/process.py", line 77, in warm_up
+    model(dummy.float().div_(255.0))
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/markov2/users/zxb101/virtual-staining-hpc/vspipe/model.py", line 94, in forward
+    x = decoder(torch.cat([skip, x], dim=1))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 10.57 GiB of which 3.35 GiB is free. Including non-PyTorch memory, this process has 7.21 GiB memory in use. Of the allocated memory 7.03 GiB is allocated by PyTorch, and 1.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
