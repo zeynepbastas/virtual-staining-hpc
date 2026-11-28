@@ -1,0 +1,10 @@
+field    well           mse    ssim  ssim_g  ssim_b
+test0    r03c04     0.00391  0.8270  0.7478  0.9062
+test1    r03c06     0.00414  0.8234  0.7359  0.9110
+test2    r03c07     0.00395  0.8240  0.7358  0.9121
+rows appended to results/quality/zeynep_s1.csv
+field    well           mse    ssim  ssim_g  ssim_b
+test0    r03c04     0.00364  0.8534  0.7861  0.9207
+test1    r03c06     0.00380  0.8498  0.7735  0.9262
+test2    r03c07     0.00352  0.8510  0.7732  0.9289
+rows appended to results/quality/zeynep_reference.csv

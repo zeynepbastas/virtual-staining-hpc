@@ -1,0 +1,4 @@
+source,field,well,mse,ssim,mse_green,mse_blue,ssim_green,ssim_blue,timestamp
+somesh/handoff_v2_S1/model.pt,test0,r03c04,0.003913,0.826977,0.005151,0.002675,0.747754,0.906201,2026-11-28T14:20:18
+somesh/handoff_v2_S1/model.pt,test1,r03c06,0.004137,0.823432,0.005777,0.002497,0.735884,0.910980,2026-11-28T14:20:25
+somesh/handoff_v2_S1/model.pt,test2,r03c07,0.003949,0.823974,0.005563,0.002335,0.735820,0.912127,2026-11-28T14:20:31
