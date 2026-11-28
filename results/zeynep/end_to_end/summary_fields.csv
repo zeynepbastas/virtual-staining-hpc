@@ -1,0 +1,13 @@
+member,experiment,device,workers,threads,batch_size,tile_size,overlap,weights,field,t_read,t_tile,t_process,t_h2d,t_d2h,t_reassemble,t_write,t_total,tiles_per_s,n_tiles,n_trials
+zeynep,end_to_end,cpu,1,20,1,256,16,somesh/handoff_v2_S1/model.pt,test0,3.581031,0.066344,1.630646,0.0,0.0,0.016797,2.572909,7.901375,66.231406,108.0,5
+zeynep,end_to_end,cpu,1,20,1,256,16,somesh/handoff_v2_S1/model.pt,test1,3.512968,0.067005,1.708264,0.0,0.0,0.016108,2.493568,7.840134,63.222061,108.0,5
+zeynep,end_to_end,cpu,1,20,1,256,16,somesh/handoff_v2_S1/model.pt,test2,3.681406,0.064328,1.640428,0.0,0.0,0.016304,2.628684,8.048027,65.836478,108.0,5
+zeynep,end_to_end,cpu,1,20,1,256,16,somesh/handoff_v2_S1/model.pt,train0,3.620853,0.064296,1.698637,0.0,0.0,0.016273,2.643922,8.074176,63.580397,108.0,5
+zeynep,end_to_end,cpu,1,20,1,256,16,somesh/handoff_v2_S1/model.pt,train1,3.321456,0.067337,1.62856,0.0,0.0,0.016149,2.40846,7.472775,66.31626,108.0,5
+zeynep,end_to_end,cpu,1,20,1,256,16,somesh/handoff_v2_S1/model.pt,train2,3.334417,0.066796,1.74321,0.0,0.0,0.015781,2.478695,7.665822,61.954658,108.0,5
+zeynep,end_to_end,cuda,1,4,32,256,16,somesh/handoff_v2_S1/model.pt,test0,3.57114,0.066274,0.092584,0.013513,0.010024,0.015538,2.573948,6.37378,1166.513791,108.0,5
+zeynep,end_to_end,cuda,1,4,32,256,16,somesh/handoff_v2_S1/model.pt,test1,3.51486,0.067134,0.092503,0.013544,0.009058,0.015299,2.489449,6.227189,1167.52966,108.0,5
+zeynep,end_to_end,cuda,1,4,32,256,16,somesh/handoff_v2_S1/model.pt,test2,3.676232,0.0626,0.092574,0.013507,0.013476,0.016039,2.637653,6.537298,1166.630171,108.0,5
+zeynep,end_to_end,cuda,1,4,32,256,16,somesh/handoff_v2_S1/model.pt,train0,3.621744,0.063776,0.092562,0.013502,0.007042,0.016047,2.650489,6.49639,1166.781799,108.0,5
+zeynep,end_to_end,cuda,1,4,32,256,16,somesh/handoff_v2_S1/model.pt,train1,3.322322,0.066782,0.092544,0.013493,0.008222,0.015318,2.404082,5.947558,1167.006997,108.0,5
+zeynep,end_to_end,cuda,1,4,32,256,16,somesh/handoff_v2_S1/model.pt,train2,3.311821,0.066253,0.092522,0.013511,0.007039,0.015549,2.476653,6.003273,1167.293144,108.0,5

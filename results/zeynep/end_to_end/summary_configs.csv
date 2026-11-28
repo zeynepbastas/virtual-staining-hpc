@@ -1,0 +1,3 @@
+member,experiment,device,workers,threads,batch_size,tile_size,overlap,weights,t_read,t_tile,t_process,t_h2d,t_d2h,t_reassemble,t_write,t_total,n_tiles,n_fields,tiles_per_s,io_share,speedup,efficiency
+zeynep,end_to_end,cpu,1,20,1,256,16,somesh/handoff_v2_S1/model.pt,21.052131,0.396106,10.049745,0.0,0.0,0.097412,15.226237999999999,47.002309,648.0,6,64.47924798091893,0.7718422726849441,1.0,1.0
+zeynep,end_to_end,cuda,1,4,32,256,16,somesh/handoff_v2_S1/model.pt,21.018119,0.39281900000000003,0.5552889999999999,0.08106999999999999,0.054861,0.09379000000000001,15.232274,37.585488,648.0,6,1166.9599073635532,0.9644784444464312,1.0,1.0
