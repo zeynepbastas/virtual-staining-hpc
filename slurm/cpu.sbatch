@@ -39,28 +39,43 @@ TRIALS=${TRIALS:-5}
 echo "job $SLURM_JOB_ID on $(hostname), $SLURM_CPUS_PER_TASK cpus"
 $PYTHON -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
 
-# Strong scaling: number of worker processes, one thread each (John's experiment).
-for WORKERS in 1 2 4 8 16 24; do
-    $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
-        --device cpu --workers "$WORKERS" --threads 1 --batch 32 \
-        --tile 256 --overlap 16 --weights random --trials "$TRIALS" \
-        --experiment cpu_workers --member "$MEMBER"
-done
+# Pick the sweep with SWEEP=workers (default, John), threads (Zeynep) or tiles (Rachel), e.g.
+#     MEMBER=zeynep SWEEP=threads sbatch -t 04:00:00 slurm/cpu.sbatch
+SWEEP=${SWEEP:-workers}
+echo "sweep=$SWEEP member=$MEMBER"
 
-# Inside one process: threads x batch size (Zeynep's experiment). Uncomment to run.
-# for THREADS in 1 2 4 8 24; do
-#     for BATCH in 1 8 32 128; do
-#         $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
-#             --device cpu --workers 1 --threads "$THREADS" --batch "$BATCH" \
-#             --tile 256 --overlap 16 --weights random --trials "$TRIALS" \
-#             --experiment cpu_threads_batch --member "$MEMBER"
-#     done
-# done
-
-# Tile size and overlap (Rachel's experiment). Uncomment to run.
-# for TILE in 128 256 512; do
-#     $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
-#         --device cpu --workers 8 --threads 1 --batch 32 \
-#         --tile "$TILE" --overlap 16 --weights random --trials "$TRIALS" \
-#         --experiment tile_size --member "$MEMBER"
-# done
+case "$SWEEP" in
+workers)
+    # Strong scaling: number of worker processes, one thread each (John's experiment).
+    for WORKERS in 1 2 4 8 16 24; do
+        $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
+            --device cpu --workers "$WORKERS" --threads 1 --batch 32 \
+            --tile 256 --overlap 16 --weights random --trials "$TRIALS" \
+            --experiment cpu_workers --member "$MEMBER"
+    done
+    ;;
+threads)
+    # Inside one process: threads x batch size (Zeynep's experiment). About 2.5 h, so use -t 04:00:00.
+    for THREADS in ${THREADS_LIST:-1 2 4 8 24}; do
+        for BATCH in ${BATCH_LIST:-1 8 32 128}; do
+            $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
+                --device cpu --workers 1 --threads "$THREADS" --batch "$BATCH" \
+                --tile 256 --overlap 16 --weights random --trials "$TRIALS" \
+                --experiment cpu_threads_batch --member "$MEMBER"
+        done
+    done
+    ;;
+tiles)
+    # Tile size (Rachel's experiment).
+    for TILE in 128 256 512; do
+        $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
+            --device cpu --workers 8 --threads 1 --batch 32 \
+            --tile "$TILE" --overlap 16 --weights random --trials "$TRIALS" \
+            --experiment tile_size --member "$MEMBER"
+    done
+    ;;
+*)
+    echo "unknown SWEEP=$SWEEP (use workers, threads or tiles)" >&2
+    exit 1
+    ;;
+esac
