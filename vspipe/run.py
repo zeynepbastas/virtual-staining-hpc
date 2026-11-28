@@ -51,13 +51,36 @@ CSV_COLUMNS = [
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def git_commit() -> str:
+def git_commit(repo_root: Path = REPO_ROOT) -> str:
+    """Short commit hash. Uses git if available, else reads .git directly (the container has no git)."""
     try:
         return subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
+            ["git", "rev-parse", "--short", "HEAD"], cwd=repo_root, capture_output=True, text=True, check=True
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
-        return ""
+        return read_git_head(repo_root)
+
+
+def read_git_head(repo_root: Path) -> str:
+    """Resolve .git/HEAD without the git binary: detached hash, loose ref, or packed-refs."""
+    git_dir = Path(repo_root) / ".git"
+    try:
+        head = (git_dir / "HEAD").read_text().strip()
+        if not head.startswith("ref: "):
+            return head[:7]
+        ref = head[len("ref: "):]
+        loose = git_dir / ref
+        if loose.is_file():
+            return loose.read_text().strip()[:7]
+        packed = git_dir / "packed-refs"
+        if packed.is_file():
+            for line in packed.read_text().splitlines():
+                parts = line.split()
+                if len(parts) == 2 and parts[1] == ref:
+                    return parts[0][:7]
+    except OSError:
+        pass
+    return ""
 
 
 def slurm_job_id() -> str:

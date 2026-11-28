@@ -67,3 +67,20 @@ def test_pool_and_single_process_agree(tiny_dataset, tmp_path):
     a = np.asarray(Image.open(tmp_path / "one" / "tester" / "e" / "test0.png"))
     b = np.asarray(Image.open(tmp_path / "two" / "tester" / "e" / "test0.png"))
     assert np.abs(a.astype(int) - b.astype(int)).max() <= 1
+
+
+def test_read_git_head_without_git_binary(tmp_path):
+    from vspipe.run import read_git_head
+
+    sha = "0123456789abcdef0123456789abcdef01234567"
+    git = tmp_path / ".git"
+    (git / "refs" / "heads").mkdir(parents=True)
+    (git / "HEAD").write_text("ref: refs/heads/main\n")
+    assert read_git_head(tmp_path) == ""  # ref missing
+    (git / "packed-refs").write_text(f"# pack-refs with: peeled\n{sha} refs/heads/main\n")
+    assert read_git_head(tmp_path) == "0123456"  # packed ref
+    (git / "refs" / "heads" / "main").write_text("fedcba9876543210fedcba9876543210fedcba98\n")
+    assert read_git_head(tmp_path) == "fedcba9"  # loose ref wins
+    (git / "HEAD").write_text(sha + "\n")
+    assert read_git_head(tmp_path) == "0123456"  # detached HEAD
+    assert read_git_head(tmp_path / "missing") == ""
