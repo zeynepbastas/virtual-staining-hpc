@@ -9,6 +9,7 @@
 # file as well: that is what makes every number in the paper traceable.
 
 #SBATCH --job-name=vs-cpu
+#SBATCH --account=csds438
 #SBATCH --partition=markov_cpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

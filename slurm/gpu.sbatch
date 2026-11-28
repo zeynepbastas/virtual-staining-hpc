@@ -7,6 +7,7 @@
 # experiment shrinks to CPU only and the group needs to know (see the status report).
 
 #SBATCH --job-name=vs-gpu
+#SBATCH --account=csds438
 #SBATCH --partition=markov_gpu
 #SBATCH --gres=gpu:1
 #SBATCH --nodes=1
