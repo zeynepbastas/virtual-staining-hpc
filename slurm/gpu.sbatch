@@ -32,7 +32,7 @@ FIELDS=${FIELDS:-"test0 test1 test2 train0 train1 train2"}
 TRIALS=${TRIALS:-5}
 WEIGHTS=${WEIGHTS:-random}   # set WEIGHTS=path/to/model.pt for the final runs
 
-echo "job $SLURM_JOB_ID on $(hostname)"
+echo "job $SLURM_JOB_ID on ${SLURMD_NODENAME:-unknown}"
 nvidia-smi || true
 $PYTHON -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"
 

@@ -36,7 +36,7 @@ DATA=${DATA:-../vs_dataset}
 FIELDS=${FIELDS:-"test0 test1 test2 train0 train1 train2"}
 TRIALS=${TRIALS:-5}
 
-echo "job $SLURM_JOB_ID on $(hostname), $SLURM_CPUS_PER_TASK cpus"
+echo "job $SLURM_JOB_ID on ${SLURMD_NODENAME:-unknown}, $SLURM_CPUS_PER_TASK cpus"
 $PYTHON -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
 
 # Pick the sweep with SWEEP=workers (default, John), threads (Zeynep) or tiles (Rachel), e.g.
