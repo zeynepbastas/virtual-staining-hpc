@@ -36,17 +36,38 @@ echo "job $SLURM_JOB_ID on ${SLURMD_NODENAME:-unknown}"
 nvidia-smi || true
 $PYTHON -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"
 
-# GPU batch size sweep: where does the GPU saturate, how much goes to transfer.
-for BATCH in ${BATCH_LIST:-1 8 32 128 512}; do
-    $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
-        --device cuda --workers 1 --threads 4 --batch "$BATCH" \
-        --tile 256 --overlap 16 --weights "$WEIGHTS" --trials "$TRIALS" \
-        --experiment gpu_batch --member "$MEMBER"
-done
+# RUN=batch (default): GPU batch size sweep. RUN=end_to_end: best CPU vs best GPU on the same node.
+RUN=${RUN:-batch}
+echo "run=$RUN member=$MEMBER weights=$WEIGHTS"
 
-# End to end, best CPU setting versus best GPU setting, same node, file I/O included.
-# Fill in the best CPU threads/batch from the cpu_threads_batch results before running.
-# $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS --device cpu --workers 1 --threads 4 --batch 32 \
-#     --weights "$WEIGHTS" --trials "$TRIALS" --experiment end_to_end --member "$MEMBER"
-# $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS --device cuda --workers 1 --threads 4 --batch 128 \
-#     --weights "$WEIGHTS" --trials "$TRIALS" --experiment end_to_end --member "$MEMBER"
+case "$RUN" in
+batch)
+    # GPU batch size sweep: where does the GPU saturate, how much goes to transfer.
+    for BATCH in ${BATCH_LIST:-1 8 32 128 512}; do
+        $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
+            --device cuda --workers 1 --threads 4 --batch "$BATCH" \
+            --tile 256 --overlap 16 --weights "$WEIGHTS" --trials "$TRIALS" \
+            --experiment gpu_batch --member "$MEMBER"
+    done
+    ;;
+end_to_end)
+    # Best settings from jobs 63371 (cpu_threads_batch) and 63357 (gpu_batch): CPU is fastest at
+    # batch 1 with all threads, the GPU saturates from batch 8 on (32 is the default). Both run on
+    # the same GPU node so file reading costs the same. The class11t-20t GPU nodes have 20 cores,
+    # so submit with all of them:
+    #   MEMBER=zeynep RUN=end_to_end WEIGHTS=somesh/handoff_v2_S1/model.pt sbatch -c 20 \
+    #       --exclude=class21t,class22t,class23t,class24t,class25t slurm/gpu.sbatch
+    $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
+        --device cpu --workers 1 --threads "${CPU_THREADS:-$SLURM_CPUS_PER_TASK}" --batch 1 \
+        --tile 256 --overlap 16 --weights "$WEIGHTS" --trials "$TRIALS" \
+        --experiment end_to_end --member "$MEMBER"
+    $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
+        --device cuda --workers 1 --threads 4 --batch 32 \
+        --tile 256 --overlap 16 --weights "$WEIGHTS" --trials "$TRIALS" \
+        --experiment end_to_end --member "$MEMBER"
+    ;;
+*)
+    echo "unknown RUN=$RUN (use batch or end_to_end)" >&2
+    exit 1
+    ;;
+esac
