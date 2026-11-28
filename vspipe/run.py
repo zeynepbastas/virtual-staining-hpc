@@ -39,7 +39,7 @@ from .data import DEFAULT_DATA_DIR, Field, find_fields, load_brightfield, save_p
 from .model import DEFAULT_BASE_WIDTH, DEFAULT_DEPTH, count_parameters, get_model
 from .parallel import TilePool
 from .process import resolve_device, run_tiles, set_threads, warm_up
-from .tiling import tile, untile
+from .tiling import tile, tile_grid, untile
 
 CSV_COLUMNS = [
     "member", "experiment", "field", "device", "workers", "threads", "batch_size", "tile_size",
@@ -102,6 +102,28 @@ def write_row(path: Path, row: dict) -> None:
         if is_new:
             writer.writeheader()
         writer.writerow({column: row.get(column, "") for column in CSV_COLUMNS})
+
+
+def max_tiles_per_field(fields: list[Field], tile_size: int, overlap: int) -> int:
+    """Largest tile count among the fields, from the PNG headers (no pixels are read)."""
+    from PIL import Image
+
+    counts = []
+    for field in fields:
+        with Image.open(field.brightfield[0]) as image:
+            width, height = image.size
+        rows, cols = tile_grid(height, width, tile_size, overlap)
+        counts.append(rows * cols)
+    return max(counts)
+
+
+def warmup_batch_size(fields: list[Field], args: argparse.Namespace) -> int:
+    """A batch never holds more tiles than one field has (108 at 256/16), so neither does warm-up.
+
+    Without this cap, --batch 512 warmed up with 512 tiles at once and ran out of memory on an
+    11 GB GPU although the timed runs never use more than one field's worth of tiles.
+    """
+    return max(1, min(args.batch, max_tiles_per_field(fields, args.tile, args.overlap)))
 
 
 def process_field(
@@ -216,7 +238,7 @@ def main(argv: list[str] | None = None) -> Path:
             if pool is not None:
                 pool.start()
             else:
-                warm_up(model, device, args.batch, args.tile, warmup_batches)
+                warm_up(model, device, warmup_batch_size(fields, args), args.tile, warmup_batches)
             process_field(fields[0], args, device, model, pool, image_path_for(fields[0]))
 
         for trial in range(1, args.trials + 1):

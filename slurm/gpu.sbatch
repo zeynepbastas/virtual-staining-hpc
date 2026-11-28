@@ -37,7 +37,7 @@ nvidia-smi || true
 $PYTHON -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"
 
 # GPU batch size sweep: where does the GPU saturate, how much goes to transfer.
-for BATCH in 1 8 32 128 512; do
+for BATCH in ${BATCH_LIST:-1 8 32 128 512}; do
     $PYTHON -m vspipe.run --data "$DATA" --fields $FIELDS \
         --device cuda --workers 1 --threads 4 --batch "$BATCH" \
         --tile 256 --overlap 16 --weights "$WEIGHTS" --trials "$TRIALS" \

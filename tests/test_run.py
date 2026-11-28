@@ -84,3 +84,20 @@ def test_read_git_head_without_git_binary(tmp_path):
     (git / "HEAD").write_text(sha + "\n")
     assert read_git_head(tmp_path) == "0123456"  # detached HEAD
     assert read_git_head(tmp_path / "missing") == ""
+
+
+def test_warmup_batch_is_capped_at_tiles_per_field(tmp_path):
+    import argparse
+
+    from vspipe.data import find_fields
+    from vspipe.run import max_tiles_per_field, warmup_batch_size
+
+    make_field(tmp_path, "test", "r03c04", height=40, width=60)
+    make_field(tmp_path, "test", "r03c06", height=70, width=60)
+    fields = list(find_fields(tmp_path).values())
+    # tile 32, overlap 4 -> stride 24: 40x60 -> 2x3 = 6 tiles, 70x60 -> 3x3 = 9 tiles
+    assert max_tiles_per_field(fields, 32, 4) == 9
+    args = argparse.Namespace(batch=512, tile=32, overlap=4)
+    assert warmup_batch_size(fields, args) == 9
+    args.batch = 4
+    assert warmup_batch_size(fields, args) == 4
