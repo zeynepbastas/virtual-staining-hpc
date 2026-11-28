@@ -21,7 +21,10 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 
 # The container is the easiest way to get a CUDA-enabled PyTorch on the node (--nv passes the GPU through).
-PYTHON="apptainer exec --nv --bind $SLURM_SUBMIT_DIR container/vspipe.sif python"
+# Markov has Singularity as a module (no apptainer command). Bind the parent folder so the
+# container sees both the repo and ../vs_dataset.
+set +u; module load singularity/4.3.1; set -u   # Lmod can trip over set -u
+PYTHON="singularity exec --nv --bind $(dirname "$SLURM_SUBMIT_DIR") container/vspipe.sif python"
 
 MEMBER=${MEMBER:-$USER}
 DATA=${DATA:-../vs_dataset}

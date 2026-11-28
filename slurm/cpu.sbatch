@@ -24,8 +24,11 @@ cd "$SLURM_SUBMIT_DIR"
 # ---- environment: pick ONE of the two lines below --------------------------------------
 # a) python modules on the cluster (adjust the module name to what `module avail` shows)
 # module load Python/3.11 && source .venv/bin/activate
-# b) the project container (build it once with: apptainer build container/vspipe.sif container/vspipe.def)
-PYTHON="apptainer exec --bind $SLURM_SUBMIT_DIR container/vspipe.sif python"
+# b) the project container (build it once with: singularity build container/vspipe.sif container/vspipe.def)
+#    Markov has Singularity as a module (no apptainer command). Bind the parent folder so
+#    the container sees both the repo and ../vs_dataset.
+set +u; module load singularity/4.3.1; set -u   # Lmod can trip over set -u
+PYTHON="singularity exec --bind $(dirname "$SLURM_SUBMIT_DIR") container/vspipe.sif python"
 # -----------------------------------------------------------------------------------------
 
 MEMBER=${MEMBER:-$USER}
