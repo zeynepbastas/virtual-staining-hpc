@@ -35,6 +35,9 @@ STAGES = [("t_read", "read"), ("t_tile", "tile"), ("t_h2d", "to device"), ("t_pr
 
 # Fixed categorical order, assigned by entity (device) and never cycled.
 COLORS = {"cpu": "#2a78d6", "cuda": "#eb6834", "mps": "#1baf7a"}
+# CPU thread counts are ordered, so they get one blue ramp light -> dark (validated as an
+# ordinal ramp on white; the light end clears 2:1 contrast). Fewer counts take an even subset.
+THREAD_RAMP = ["#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"]
 STAGE_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#8a8a8a"]
 
 
@@ -50,6 +53,25 @@ def load_results(root: Path) -> pd.DataFrame:
     df = pd.concat(frames, ignore_index=True)
     df["weights"] = df["weights"].astype(str)
     return df
+
+
+def filter_results(df: pd.DataFrame, experiments: list[str] | None, include_local: bool) -> pd.DataFrame:
+    """Keep only Slurm rows (every reported number must trace to a job) and, optionally, some experiments."""
+    if not include_local:
+        local = df["slurm_job_id"].isna() | (df["slurm_job_id"].astype(str).str.strip() == "")
+        if local.any():
+            files = sorted(df.loc[local, "source_file"].unique())
+            print(f"skipping {int(local.sum())} rows without a Slurm job id (use --include-local to keep): {files}")
+        df = df[~local]
+    if experiments:
+        df = df[df["experiment"].isin(experiments)]
+    if df.empty:
+        raise ValueError("no rows left after filtering")
+    return df
+
+
+def weights_tag(weights: str) -> str:
+    return "random" if weights == "random" else "trained"
 
 
 def per_field_medians(df: pd.DataFrame) -> pd.DataFrame:
@@ -78,7 +100,9 @@ def per_config_totals(medians: pd.DataFrame) -> pd.DataFrame:
 
 
 def config_label(row: pd.Series) -> str:
-    return f"{row['device']} w={row['workers']} t={row['threads']} b={row['batch_size']} tile={row['tile_size']}"
+    # experiment and weights are part of the label so two configs never share a bar
+    return (f"{row['experiment']}: {row['device']} w={row['workers']} t={row['threads']} b={row['batch_size']} "
+            f"tile={row['tile_size']} ({weights_tag(row['weights'])})")
 
 
 def plot_scaling(totals: pd.DataFrame, out_dir: Path) -> Path | None:
@@ -116,7 +140,7 @@ def plot_scaling(totals: pd.DataFrame, out_dir: Path) -> Path | None:
 def plot_stages(totals: pd.DataFrame, out_dir: Path) -> Path | None:
     if totals.empty:
         return None
-    rows = totals.sort_values(["device", "workers", "threads", "batch_size", "tile_size"])
+    rows = totals.sort_values(["experiment", "device", "workers", "threads", "batch_size", "tile_size"])
     labels = [config_label(r) for _, r in rows.iterrows()]
     fig, ax = plt.subplots(figsize=(10, 0.45 * len(rows) + 1.8))
     left = pd.Series(0.0, index=rows.index)
@@ -124,36 +148,55 @@ def plot_stages(totals: pd.DataFrame, out_dir: Path) -> Path | None:
         values = rows[column].fillna(0.0)
         if values.sum() <= 0:
             continue
-        ax.barh(labels, values, left=left, color=color, label=name, height=0.6, edgecolor="white", linewidth=1)
+        ax.barh(labels, values, left=left, color=color, label=name, height=0.6, edgecolor="white", linewidth=2)
         left = left + values.values
+    for label, total in zip(labels, rows["t_total"]):
+        ax.annotate(f"{total:.1f} s", (total, label), textcoords="offset points", xytext=(6, 0), va="center",
+                    fontsize=8, color="#333333")
+    ax.set_xlim(0, float(rows["t_total"].max()) * 1.12)  # room for the total labels
     ax.set_xlabel("seconds (median per field, summed over fields)")
     ax.set_title("where the time goes")
     ax.invert_yaxis()
-    ax.legend(frameon=False, fontsize=8, ncol=7, loc="upper center", bbox_to_anchor=(0.5, -0.35))
+    ax.legend(frameon=False, fontsize=8, ncol=7, loc="upper center", bbox_to_anchor=(0.5, -0.12 - 1.2 / (len(rows) + 2)))
     ax.grid(True, axis="x", alpha=0.3)
     fig.tight_layout()
     path = out_dir / "stages.png"
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return path
 
 
 def plot_batch(totals: pd.DataFrame, out_dir: Path) -> Path | None:
     single = totals[totals["workers"] == 1]
-    if single["batch_size"].nunique() < 2:
+    # only lines that actually vary in batch size (end_to_end has one batch per device)
+    groups = [(key, g.sort_values("batch_size")) for key, g in single.groupby(["device", "threads", "weights"])
+              if g["batch_size"].nunique() >= 2]
+    if not groups:
         return None
-    fig, ax = plt.subplots(figsize=(6, 4))
-    for (device, threads), group in single.groupby(["device", "threads"]):
-        group = group.sort_values("batch_size")
-        ax.plot(group["batch_size"], group["tiles_per_s"], marker="o", linewidth=2,
-                color=COLORS.get(device, "#8a8a8a"), alpha=1.0 if threads == group["threads"].max() else 0.6,
-                label=f"{device}, {threads} thread(s)")
+    cpu_threads = sorted({key[1] for key, _ in groups if key[0] == "cpu"})
+    ramp = {t: THREAD_RAMP[round(i * (len(THREAD_RAMP) - 1) / max(len(cpu_threads) - 1, 1))]
+            for i, t in enumerate(cpu_threads)}
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    for (device, threads, weights), group in sorted(groups, key=lambda item: (item[0][0] != "cuda", item[0][1])):
+        color = ramp[threads] if device == "cpu" else COLORS.get(device, "#8a8a8a")
+        label = f"{device}, {threads} thread{'s' if threads > 1 else ''}"
+        if device != "cpu":
+            label = f"{device} (GPU)"
+        ax.plot(group["batch_size"], group["tiles_per_s"], marker="o", markersize=6, linewidth=2, color=color,
+                label=label)
+        last = group.iloc[-1]
+        ax.annotate(f"{last['tiles_per_s']:.0f}", (last["batch_size"], last["tiles_per_s"]),
+                    textcoords="offset points", xytext=(6, 0), va="center", fontsize=8, color="#333333")
     ax.set_xscale("log", base=2)
-    ax.set_xlabel("batch size (tiles per forward pass)")
-    ax.set_ylabel("tiles per second (model execution only)")
+    ax.set_yscale("log")
+    batches = sorted(single["batch_size"].unique())
+    ax.set_xticks(batches)
+    ax.set_xticklabels([str(b) for b in batches])
+    ax.set_xlabel("batch size (tiles per forward pass; one field has 108 tiles)")
+    ax.set_ylabel("tiles per second, model only (log scale)")
     ax.set_title("throughput against batch size")
-    ax.grid(True, alpha=0.3)
-    ax.legend(frameon=False, fontsize=8)
+    ax.grid(True, which="major", alpha=0.3)
+    ax.legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.02, 0.5))
     fig.tight_layout()
     path = out_dir / "batch.png"
     fig.savefig(path, dpi=150)
@@ -165,9 +208,11 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="summarize benchmark CSVs and draw figures")
     parser.add_argument("--results", type=Path, default=REPO_ROOT / "results" / "raw")
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "results")
+    parser.add_argument("--experiments", nargs="+", default=None, help="only these experiment labels")
+    parser.add_argument("--include-local", action="store_true", help="keep rows without a Slurm job id")
     args = parser.parse_args(argv)
 
-    df = load_results(args.results)
+    df = filter_results(load_results(args.results), args.experiments, args.include_local)
     medians = per_field_medians(df)
     totals = per_config_totals(medians)
     args.out.mkdir(parents=True, exist_ok=True)
