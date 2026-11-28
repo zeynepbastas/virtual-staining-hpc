@@ -176,32 +176,33 @@ def plot_batch(totals: pd.DataFrame, out_dir: Path) -> Path | None:
     cpu_threads = sorted({key[1] for key, _ in groups if key[0] == "cpu"})
     ramp = {t: THREAD_RAMP[round(i * (len(THREAD_RAMP) - 1) / max(len(cpu_threads) - 1, 1))]
             for i, t in enumerate(cpu_threads)}
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    fig, ax = plt.subplots(figsize=(10, 4.3))  # wide and large type: readable on a slide and in a video
     for (device, threads, weights), group in sorted(groups, key=lambda item: (item[0][0] != "cuda", item[0][1])):
         color = ramp[threads] if device == "cpu" else COLORS.get(device, "#8a8a8a")
         label = f"{device}, {threads} thread{'s' if threads > 1 else ''}"
         if device != "cpu":
             label = f"{device} (GPU)"
-        ax.plot(group["batch_size"], group["tiles_per_s"], marker="o", markersize=6, linewidth=2, color=color,
+        ax.plot(group["batch_size"], group["tiles_per_s"], marker="o", markersize=8, linewidth=2.5, color=color,
                 label=label)
         if device == "cpu" and threads not in (cpu_threads[0], cpu_threads[-1]):
             continue  # label only the outer CPU lines; inner ones would collide
         last = group.iloc[-1]
         ax.annotate(f"{last['tiles_per_s']:.0f}", (last["batch_size"], last["tiles_per_s"]),
-                    textcoords="offset points", xytext=(6, 0), va="center", fontsize=8, color="#333333")
+                    textcoords="offset points", xytext=(8, 0), va="center", fontsize=13, color="#333333")
     ax.set_xscale("log", base=2)
     ax.set_yscale("log")
     batches = sorted(single["batch_size"].unique())
     ax.set_xticks(batches)
     ax.set_xticklabels([str(b) for b in batches])
-    ax.set_xlabel("batch size (tiles per forward pass; one field has 108 tiles)")
-    ax.set_ylabel("tiles per second, model only (log scale)")
-    ax.set_title("throughput against batch size")
+    ax.set_xlim(right=max(batches) * 2.2)  # room for the end labels
+    ax.tick_params(labelsize=13)
+    ax.set_xlabel("batch size (tiles per forward pass; one field has 108 tiles)", fontsize=14)
+    ax.set_ylabel("tiles per second, model only\n(log scale)", fontsize=14)
     ax.grid(True, which="major", alpha=0.3)
-    ax.legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    ax.legend(frameon=False, fontsize=13, loc="center left", bbox_to_anchor=(1.01, 0.5))
     fig.tight_layout()
     path = out_dir / "batch.png"
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return path
 
