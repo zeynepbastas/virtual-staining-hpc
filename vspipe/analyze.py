@@ -184,6 +184,8 @@ def plot_batch(totals: pd.DataFrame, out_dir: Path) -> Path | None:
             label = f"{device} (GPU)"
         ax.plot(group["batch_size"], group["tiles_per_s"], marker="o", markersize=6, linewidth=2, color=color,
                 label=label)
+        if device == "cpu" and threads not in (cpu_threads[0], cpu_threads[-1]):
+            continue  # label only the outer CPU lines; inner ones would collide
         last = group.iloc[-1]
         ax.annotate(f"{last['tiles_per_s']:.0f}", (last["batch_size"], last["tiles_per_s"]),
                     textcoords="offset points", xytext=(6, 0), va="center", fontsize=8, color="#333333")
