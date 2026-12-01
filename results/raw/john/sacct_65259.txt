@@ -1,0 +1,2 @@
+JobID|JobIDRaw|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocCPUS
+65259|65259|vs-cpu|COMPLETED|0:0|2026-12-01T15:56:16|2026-12-01T15:56:16|2026-12-01T16:18:00|00:21:44|classc025t|40

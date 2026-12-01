@@ -1,0 +1,6 @@
+member,experiment,field,device,workers,threads,batch_size,tile_size,overlap,n_tiles,weights,trial,t_read,t_tile,t_process,t_h2d,t_d2h,t_reassemble,t_write,t_total,tiles_per_s,git_commit,slurm_job_id,node,timestamp
+john,cpu_array,train1,cpu,4,1,32,256,16,108,random,1,2.895261,0.060568,3.102586,0.000000,0.000000,0.015004,0.516929,6.622972,34.809669,bbcbde1,65265,classc024t,2026-12-01T15:57:02
+john,cpu_array,train1,cpu,4,1,32,256,16,108,random,2,2.844173,0.060446,2.997231,0.000000,0.000000,0.016342,0.438867,6.380506,36.033260,bbcbde1,65265,classc024t,2026-12-01T15:57:09
+john,cpu_array,train1,cpu,4,1,32,256,16,108,random,3,2.883248,0.060455,2.864699,0.000000,0.000000,0.015506,0.434172,6.283021,37.700293,bbcbde1,65265,classc024t,2026-12-01T15:57:15
+john,cpu_array,train1,cpu,4,1,32,256,16,108,random,4,2.936878,0.060262,2.720296,0.000000,0.000000,0.014664,0.430321,6.184285,39.701568,bbcbde1,65265,classc024t,2026-12-01T15:57:21
+john,cpu_array,train1,cpu,4,1,32,256,16,108,random,5,2.987525,0.061381,2.594016,0.000000,0.000000,0.015731,0.454986,6.138246,41.634277,bbcbde1,65265,classc024t,2026-12-01T15:57:27

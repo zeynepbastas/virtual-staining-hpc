@@ -1,0 +1,15 @@
+array job 65260 task 3 (job 65264) on classc024t,  4 cpus, field train0, 4 workers, member john
+task start 2026-12-01T15:56:25-05:00
+vspipe 0.1.0  commit=bbcbde1  node=classc024t  slurm_job=65264
+fields: train0=train/r02c05
+device=cpu workers=4 threads=1 batch=32 tile=256 overlap=16 weights=random trials=5
+warm-up pass (not recorded) ...
+trial 1 train0 (1934x2638, 108 tiles): read=3.142 tile=0.065 process=3.176 h2d=0.000 d2h=0.000 reassemble=0.015 write=0.443 total=6.866 s  (34.0 tiles/s)
+trial 2 train0 (1934x2638, 108 tiles): read=3.128 tile=0.065 process=3.192 h2d=0.000 d2h=0.000 reassemble=0.014 write=0.421 total=6.842 s  (33.8 tiles/s)
+trial 3 train0 (1934x2638, 108 tiles): read=3.134 tile=0.065 process=3.152 h2d=0.000 d2h=0.000 reassemble=0.015 write=0.421 total=6.813 s  (34.3 tiles/s)
+trial 4 train0 (1934x2638, 108 tiles): read=3.152 tile=0.069 process=3.018 h2d=0.000 d2h=0.000 reassemble=0.016 write=0.417 total=6.699 s  (35.8 tiles/s)
+trial 5 train0 (1934x2638, 108 tiles): read=3.189 tile=0.065 process=2.890 h2d=0.000 d2h=0.000 reassemble=0.017 write=0.414 total=6.598 s  (37.4 tiles/s)
+medians over trials:
+  train0: total=6.813 s  process=3.152 s  34.3 tiles/s
+rows written to /mnt/vstor/courses/csds438/jpf85/datascience/csds438/virtual-staining-hpc/results/raw/john/65264.csv
+task end 2026-12-01T15:57:31-05:00
