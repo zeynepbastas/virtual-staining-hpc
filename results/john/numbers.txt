@@ -1,0 +1,26 @@
+STRONG SCALING (process pool, experiment cpu_workers)
+  fields per config 6 (test0, test1, test2, train0, train1, train2), tiles 648, trials per field >= 5
+  settings: threads 1, batch 32, tile 256, overlap 16, weights random
+  1 worker:  total 70.2 s = read 17.4 + tile 0.35 + process 49.7 + reassemble 0.08 + write 2.5
+  serial stages at 1 worker: 20.4 s = 29% of the total
+  Amdahl fit: s = 0.318, so the whole-pipeline speedup can not exceed 3.1x
+
+  workers  total(s)  process(s)  serial(s)  speedup  eff   proc.speedup  proc.eff  tiles/s(total)
+        1      70.2       49.72       20.4     1.00  1.00          1.00      1.00             9.2
+        2      47.7       27.60       19.9     1.47  0.74          1.80      0.90            13.6
+        4      35.6       15.32       20.1     1.97  0.49          3.24      0.81            18.2
+        8      27.6        7.43       20.0     2.55  0.32          6.70      0.84            23.5
+       16      24.6        4.50       20.0     2.85  0.18         11.05      0.69            26.3
+       24      23.8        3.61       20.0     2.95  0.12         13.77      0.57            27.2
+
+  at 24 workers the serial stages are 84% of the total
+  nodes used: classc025t
+
+PROCESS POOL VS SLURM ARRAY
+  Process pool, 24 workers: 23.8 s on 24 cores (read 17.1 s, process 3.6 s)
+  Slurm array, 6 tasks x 4 workers: 7.1 s on 24 cores (read 3.0 s, process 3.6 s, slowest field test0)
+  pool time / array time = 3.35
+  nodes used by the array: classc023t, classc024t
+  sacct: 6 tasks, state COMPLETED, nodes classc023t, classc024t
+  queue wait per task 0 to 1 s; tasks started within 1 s of each other
+  turnaround, first submit to last task end (warm-up + all trials): 72 s
